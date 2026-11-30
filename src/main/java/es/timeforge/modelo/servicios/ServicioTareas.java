@@ -41,10 +41,14 @@ public class ServicioTareas {
     public Tarea editarTarea(long idUsuario, long id, DatosTarea datos) {
         usuarios.locked(idUsuario);
         var tarea = recursos.task(idUsuario, id);
-        require(!tarea.timed && tarea.state == EstadoTarea.PENDING,
+        require(pendienteSinIniciar(tarea),
                 "Solo puedes editar tareas que todavía no has iniciado");
         asignarDatos(tarea, datos);
         return tarea;
+    }
+
+    private boolean pendienteSinIniciar(Tarea tarea) {
+        return tarea.state == EstadoTarea.PENDING && !tarea.timed;
     }
 
     private void asignarDatos(Tarea tarea, DatosTarea datos) {
@@ -59,7 +63,7 @@ public class ServicioTareas {
     public void eliminarTarea(long idUsuario, long id) {
         usuarios.locked(idUsuario);
         var tarea = recursos.task(idUsuario, id);
-        require(tarea.state == EstadoTarea.PENDING && !tarea.timed,
+        require(pendienteSinIniciar(tarea),
                 "Solo se pueden borrar tareas pendientes sin iniciar; el historial se conserva");
         repositorio.eliminar(tarea);
     }
@@ -109,13 +113,17 @@ public class ServicioTareas {
         acumularTiempo(tarea);
         tarea.state = EstadoTarea.COMPLETED;
         tarea.completedAt = reloj.instant();
+        liquidarRecompensa(tarea, usuario);
+    }
+
+    private void liquidarRecompensa(Tarea tarea, Usuario usuario) {
         Instant inicioDelDia = LocalDate.now(reloj.withZone(ServicioLogros.ZONE))
                 .atStartOfDay(ServicioLogros.ZONE).toInstant();
         int monedasGanadas = repositorio.monedasDesde(usuario.id, inicioDelDia);
         tarea.coins = ReglasRecompensa.calcular(tarea.estimatedMinutes, tarea.elapsedSeconds, tarea.timed,
                 monedasGanadas);
         billeteras.move(usuario.id, tarea.coins, "TAREA");
-        if (tarea.timed && tarea.elapsedSeconds >= 300) {
+        if (tarea.timed && tarea.elapsedSeconds >= ReglasRecompensa.MINIMO_SEGUNDOS_FOCO) {
             logros.activity(usuario, Math.max(10, tarea.coins));
         }
     }
@@ -134,7 +142,7 @@ public class ServicioTareas {
                 completadas.stream().mapToLong(t -> t.elapsedSeconds).sum(), "estimatedMinutes",
                 completadas.stream().mapToInt(t -> t.estimatedMinutes).sum(), "coins",
                 completadas.stream().mapToInt(t -> t.coins).sum(), "onTime",
-                completadas.stream().filter(t -> t.timed && t.elapsedSeconds >= 300
+                completadas.stream().filter(t -> t.timed && t.elapsedSeconds >= ReglasRecompensa.MINIMO_SEGUNDOS_FOCO
                         && t.elapsedSeconds <= t.estimatedMinutes * 60L).count());
     }
 }

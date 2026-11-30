@@ -2,11 +2,13 @@ package es.timeforge.modelo.servicios;
 
 /** RN-02: bloques completos del 5% de demora; redondeo final hacia abajo. */
 public final class ReglasRecompensa {
+    static final int MINIMO_SEGUNDOS_FOCO = 5 * 60;
+
     private ReglasRecompensa() {
     }
 
     public static int calcular(int minutosEstimados, long segundos, boolean cronometrada, int monedasDeHoy) {
-        if (!cronometrada || segundos < 300 || minutosEstimados <= 0)
+        if (!cronometrada || segundos < MINIMO_SEGUNDOS_FOCO || minutosEstimados <= 0)
             return 0;
         long segundosEstimados = minutosEstimados * 60L;
         long retraso = Math.max(0, segundos - segundosEstimados);

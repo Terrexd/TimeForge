@@ -28,7 +28,7 @@ public class ServicioLogros {
 
     public void evaluate(Usuario a) {
         var tasks = repositorio.tareas(a.id).stream()
-                .filter(t -> t.state == EstadoTarea.COMPLETED && t.timed && t.elapsedSeconds >= 300).toList();
+                .filter(t -> t.state == EstadoTarea.COMPLETED && t.timed && t.elapsedSeconds >= ReglasRecompensa.MINIMO_SEGUNDOS_FOCO).toList();
         if (!tasks.isEmpty())
             award(a, "FIRST_FOCUS", "Primer paso: primera sesión de concentración");
         if (tasks.stream().filter(t -> t.category.equals("ESTUDIO")).count() >= 5)
