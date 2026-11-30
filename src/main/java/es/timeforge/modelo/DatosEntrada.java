@@ -41,6 +41,9 @@ public final class DatosEntrada {
     public record Decision(boolean accept) {
     }
 
+    public record RecargaMonedas(@NotNull @Min(1) @Max(Integer.MAX_VALUE)
+            @Digits(integer = 10, fraction = 0) java.math.BigDecimal cantidad) {}
+
     public record AccionAdministrativa(
             @Pattern(regexp = "SUSPEND|REACTIVATE|DELETE") @NotNull String action) {
     }

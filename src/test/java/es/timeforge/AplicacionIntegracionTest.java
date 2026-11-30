@@ -131,6 +131,25 @@ class AplicacionIntegracionTest {
     MockMvc mvc;
 
     @Test
+    void recargaAdministrativaProtegeSaldoYRegistraMovimiento() throws Exception {
+        var cuenta = account();
+        int inicial = balance(cuenta.id);
+        var identidad = org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user(cuenta.username);
+        String ruta = "/api/admin/billetera/recargas";
+        mvc.perform(post(ruta).with(identidad).with(csrf()).contentType("application/json")
+                .content("{\"cantidad\":2000}")).andExpect(status().isForbidden());
+        var admin = identidad.roles("ADMIN");
+        mvc.perform(post(ruta).with(admin).with(csrf()).contentType("application/json")
+                .content("{\"cantidad\":2000}")).andExpect(status().isOk());
+        for (String cantidad : List.of("0", "-1", "1.5", "2147483647"))
+            mvc.perform(post(ruta).with(admin).with(csrf()).contentType("application/json")
+                    .content("{\"cantidad\":" + cantidad + "}")).andExpect(status().isBadRequest());
+        assertEquals(inicial + 2000, balance(cuenta.id));
+        mvc.perform(get("/api/wallet").with(admin)).andExpect(jsonPath("$.movements[0].amount").value(2000))
+                .andExpect(jsonPath("$.movements[0].concept").value("Recarga administrativa"));
+    }
+
+    @Test
     void visorDeDatosRestringeElAccesoYConsultaTodasLasVistas() throws Exception {
         var cuenta = account();
         task(cuenta.id, 30);

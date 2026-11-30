@@ -4,6 +4,8 @@ import es.timeforge.modelo.repositorio.Repositorio;
 import es.timeforge.modelo.servicios.ServicioUsuarios;
 import es.timeforge.modelo.servicios.ErrorNegocio;
 import es.timeforge.modelo.DatosEntrada.AccionAdministrativa;
+import es.timeforge.modelo.DatosEntrada.RecargaMonedas;
+import es.timeforge.modelo.servicios.ServicioBilletera;
 import jakarta.validation.Valid;
 import java.security.Principal;
 import java.util.List;
@@ -22,7 +24,10 @@ public class ControladorAdministracion {
     private final Repositorio repositorio;
     private final ServicioUsuarios accounts;
 
-    public ControladorAdministracion(Repositorio repositorio, ServicioUsuarios accounts) {
+    private final ServicioBilletera billeteras;
+
+    public ControladorAdministracion(Repositorio repositorio, ServicioUsuarios accounts, ServicioBilletera billeteras) {
+        this.billeteras = billeteras;
         this.repositorio = repositorio;
         this.accounts = accounts;
     }
@@ -31,6 +36,13 @@ public class ControladorAdministracion {
         if (principal == null)
             throw new ErrorNegocio(401, "Inicia sesión para continuar");
         return accounts.current(principal.getName()).id;
+    }
+
+    @PostMapping("/billetera/recargas")
+    @Transactional
+    public void recargarMiBilletera(Principal principal, @Valid @RequestBody RecargaMonedas recarga) {
+        var titular = accounts.locked(user(principal));
+        billeteras.move(titular.id, recarga.cantidad().intValueExact(), "Recarga administrativa");
     }
 
     /** Lista todos los usuarios registrados con opción de filtrado para administración. */

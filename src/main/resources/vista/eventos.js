@@ -361,6 +361,10 @@ document.addEventListener("submit", async (event) => {
         await api("/catalog/" + form.dataset.id, "PUT", data);
         toast("Progreso guardado.");
         break;
+      case "recarga-admin":
+        await api("/admin/billetera/recargas", "POST", { cantidad: Number(data.cantidad) });
+        toast("Monedas añadidas a tu billetera.");
+        break;
       case "profile-form":
         await api("/me", "PUT", data);
         toast("Perfil actualizado.");

@@ -260,7 +260,11 @@ async function pantallaAdministracion() {
     api("/admin/ai"),
   ]);
   if (S.page !== "admin") return;
-  $("#page-content").innerHTML = `<p><a href="/bbdd">Consultar la base de datos</a></p><div class="stats">${[
+  $("#page-content").innerHTML = `<section class="card"><h2>Añadir monedas a mi billetera</h2>
+    <form id="recarga-admin"><label class="field">Cantidad de monedas
+    <input type="number" name="cantidad" min="1" max="${2147483647 - S.me.balance}" step="1" required></label>
+    <button class="primary" type="submit">Añadir monedas</button></form></section>
+    <p><a href="/bbdd">Consultar la base de datos</a></p><div class="stats">${[
     ["Peticiones IA", ai.metrics.requests],
     ["Errores", ai.metrics.errors],
     ["Latencia media", Math.round(ai.metrics.averageMs) + " ms"],

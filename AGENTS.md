@@ -101,3 +101,7 @@ La biblioteca expone las pausas compatibles de cada progreso usando la misma reg
 ## Flecha fija y resultado de la ruleta
 
 La ruleta individual muestra cuatro sectores fijos: Anime, Videojuego, Series y Películas. La flecha pertenece al marco. El disco termina en el tipo de la obra recomendada, cuyo título aparece en la tarjeta de resultado. La selección y los recuentos individuales se limitan a estos formatos. Los ángulos se definen en la hoja CSS para respetar la política de estilos del navegador. Edge comprobó que las cuatro etiquetas ocupan posiciones distintas y que cada categoría ganadora termina arriba. Maven superó 43 pruebas y se arrancó el JAR actualizado.
+
+## Recarga desde Administración
+
+El administrador puede abonar una cantidad entera positiva a su propia billetera desde el panel. La identidad procede de la sesión y cada abono queda registrado como Recarga administrativa. Se mantiene el límite técnico del saldo entero. Una prueba de integración verifica permisos, saldo, movimiento y rechazo de importes no válidos. Pasaron 44 pruebas. En Edge se comprobó el formulario de la instancia local sin abonar monedas reales.
