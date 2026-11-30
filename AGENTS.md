@@ -77,3 +77,7 @@ Se leyó el enunciado y se documentaron tres refactorizaciones y tres optimizaci
 ## Inicio del documento de análisis y diseño v2
 
 Se amplió docs/implementacion-v2.md con la finalidad del proyecto, las responsabilidades del MVC, la persistencia y un caso de estudio que enlaza RF-04, RF-05, RF-06 y RN-02 con las rutas de ControladorTareas. Se conservaron las seis evidencias y su registro de IA. El recorrido descrito se contrastó con el código y los requisitos. Queda por desarrollar el resto de los módulos en el documento.
+
+## Reparación del JAR de arranque
+
+El empaquetado interrumpido había dejado el JAR habitual sin clase principal. Maven completó el reempaquetado de Spring Boot en target/timeforge.jar con 43 pruebas aprobadas. Se arrancó mediante iniciar.bat y la portada respondió HTTP 200 en el puerto 8080. El ejecutable habitual vuelve a estar disponible.
