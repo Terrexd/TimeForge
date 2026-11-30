@@ -141,3 +141,7 @@ Al arrancar el JAR final se detectó que el valor por defecto de ADMIN_PASSWORD 
 ## Comprobación manual del Oráculo
 
 El usuario puede probar RF-17 haciendo una tirada compatible y observando la fuente de la justificación. En Administración, una nueva fila ORACLE con estado OK, duración y tokens acredita la llamada. Una tirada normal cobra el coste indicado. En esta consulta se comprobó la portada por HTTP sin generar un descanso.
+
+## Limpieza de dos tareas de prueba
+
+Se eliminaron de H2 las tareas 33 y 65 identificadas en la captura. Se conservaron las dos recomendaciones que apuntaban a la tarea 65, vaciando su referencia opcional en la misma transacción. Se comprobaron cinco tareas restantes, cero filas con los dos identificadores y el reinicio de TimeForge.
