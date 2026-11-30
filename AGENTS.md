@@ -131,3 +131,7 @@ La configuración del repositorio conserva la referencia a la variable de entorn
 ## Revisión de requisitos de IA
 
 RF-17 pide justificar el descanso según la tarea previa y su duración. RF-18 pide inferir etiquetas y ritmo desde la sinopsis. RF-24 pide monitorizar peticiones, tiempos y errores. RNF-02 y RNF-03 exigen respuesta asíncrona del Oráculo y respaldo ante fallo. La demostración local solo acredita el respaldo. Quedan pendientes evidencias reales de generación y clasificación mediante un servicio autorizado.
+
+## Oráculo con inferencia local
+
+Se instaló llama.cpp con Qwen2.5-0.5B-Instruct en el perfil local de Windows. Spring arranca y cierra el motor con TimeForge. Una tirada autenticada con H2 en memoria devolvió una explicación IA_LOCAL para Luna azul tras Repasar Java. Administración registró ORACLE, 865 ms, 98 tokens de entrada, 38 de salida y cero errores. El modelo recibió la duración de 15 minutos y no la repitió en esta respuesta. Pasaron 44 pruebas. Se actualizó el JAR habitual. RF-18 sigue pendiente de una demostración con modelo real.

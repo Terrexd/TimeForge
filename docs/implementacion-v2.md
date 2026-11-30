@@ -62,3 +62,9 @@ Las seis intervenciones siguientes mantienen las rutas y el esquema de datos. Se
 ## Comprobación
 
 Maven ejecutó 43 pruebas con cero fallos, errores u omisiones. El JAR de Spring Boot se empaquetó en un directorio temporal con las mismas fuentes porque Windows tenía abierto el JAR habitual. Los costes anteriores describen operaciones y datos transferidos según el código. No se midieron tiempos de respuesta. Para consultar los cambios completos desde el commit que incorpora estas evidencias, ejecutar `git diff d29be5a ac51a53 -- src/main/java`.
+
+## RF-17 · Recomendación generada en el equipo
+
+Al crear un descanso, el servidor publica un evento. El Oráculo recibe la obra elegida, la duración y la última tarea completada, genera la explicación en segundo plano y la guarda con la fuente `IA_LOCAL`. Administración registra la operación `ORACLE`, la duración y los tokens de entrada y salida. Si la generación falla o supera cinco segundos, el descanso conserva su texto de respaldo.
+
+En Windows, TimeForge arranca llama.cpp como proceso hijo en un puerto de bucle local y lo cierra al apagarse. Para reproducir esta instalación, extraer la distribución CPU x64 de [llama.cpp b12858](https://github.com/ggml-org/llama.cpp/releases/tag/b12858) en `%LOCALAPPDATA%\TimeForge\ia\motor` y guardar el archivo Q4_K_M de [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) como `%LOCALAPPDATA%\TimeForge\ia\oraculo.gguf`. Los títulos se procesan en el equipo. Esta integración cubre la explicación del descanso; la clasificación de sinopsis (RF-18) conserva su integración anterior.

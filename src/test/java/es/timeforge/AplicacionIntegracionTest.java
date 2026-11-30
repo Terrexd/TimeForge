@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:timeforge_test;MODE=MySQL;DB_CLOSE_DELAY=-1",
-        "spring.jpa.hibernate.ddl-auto=create-drop", "timeforge.gemini-key=", "timeforge.admin-user=",
+        "spring.jpa.hibernate.ddl-auto=create-drop", "timeforge.gemini-key=", "timeforge.ia-local=false", "timeforge.admin-user=",
         "timeforge.admin-password=",
         "IGDB_CLIENT_ID=cliente-prueba", "IGDB_CLIENT_SECRET=secreto-prueba" })
 @AutoConfigureMockMvc

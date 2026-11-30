@@ -289,7 +289,7 @@ async function cargarOraculo() {
     if ($("#oracle-text")) {
       $("#oracle-text").textContent = rec.text;
       $("#oracle-source").textContent =
-        rec.source === "GEMINI"
+        rec.source === "IA_LOCAL" ? "Justificación generada por IA local" : rec.source === "GEMINI"
           ? "Justificación generada por IA"
           : "Mensaje de respaldo · la IA puede no estar configurada";
     }

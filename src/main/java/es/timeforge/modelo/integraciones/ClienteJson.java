@@ -33,6 +33,12 @@ public class ClienteJson {
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body))).build());
     }
 
+    public JsonNode consultarModeloLocal(String url, String token, Object datos) throws Exception {
+        return send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json").header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(datos))).build());
+    }
+
     public JsonNode tokenTwitch(String id, String secreto) throws Exception {
         String datos = "grant_type=client_credentials&client_id=" + URLEncoder.encode(id, StandardCharsets.UTF_8)
                 + "&client_secret=" + URLEncoder.encode(secreto, StandardCharsets.UTF_8);
