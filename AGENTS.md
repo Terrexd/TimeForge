@@ -93,3 +93,7 @@ Para detener TimeForge desde iniciar.bat se pulsa Ctrl+C en su consola. H2 se ci
 ## Reapertura con TimeForge en marcha
 
 El registro mostraba el error H2 90020 al lanzar una segunda instancia mientras el servidor original atendía en el puerto 8080. Ahora iniciar.bat consulta la portada local en el puerto configurado y, si reconoce TimeForge, abre el navegador y sale. Se probó el segundo arranque con el servidor activo y se verificó que mantuvo su PID.
+
+## Compatibilidad antes de girar el Oráculo
+
+La biblioteca expone las pausas compatibles de cada progreso usando la misma regla que la tirada. El formulario muestra cuántas obras caben en cada duración y desactiva la tirada vacía con acceso a la biblioteca. En Edge, la cuenta admin tenía 0, 1 y 5 obras para 15, 30 y 60 minutos respectivamente. Se comprobaron los tres botones de opción sin gastar monedas. Pasaron 43 pruebas, se verificó la sintaxis JavaScript y se arrancó el JAR actualizado.

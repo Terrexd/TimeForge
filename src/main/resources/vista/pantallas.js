@@ -165,6 +165,10 @@ function pantallaCatalogo() {
     )}</select><button data-action="search-external">⌕ Buscar online</button><button class="lime" data-action="new-work">＋ Añadir obra</button></div><div class="section-title"><div><span class="eyebrow">Mi colección</span><h2>Continúa donde lo dejaste</h2></div><small>${list.length} obras</small></div><div class="catalog-grid" id="catalog-grid">${list.map(tarjetaObra).join("")}</div>${!list.length ? `<div class="card">${empty("Tu biblioteca está por escribir", "Añade videojuegos, lecturas o series. Puedes registrarlos manualmente o buscarlos online.", `<button class="primary" data-action="new-work">Añadir mi primera obra</button>`)}</div>` : ""}<p class="footer-note">Catálogos externos: <a href="https://www.igdb.com" target="_blank" rel="noreferrer">IGDB</a>, <a href="https://store.steampowered.com" target="_blank" rel="noreferrer">Steam</a>, Cinemeta, AniList y <a href="https://jikan.moe" target="_blank" rel="noreferrer">Jikan / MyAnimeList</a>. Las fichas importadas y sus portadas se guardan localmente.</p>`;
 }
 function pantallaOraculo() {
+  const opciones = [15, 30, 60].map(minutos => ({
+    minutos,
+    cantidad: S.catalog.filter(p => p.pausasCompatibles.includes(minutos)).length,
+  }));
   const r = activeRest(),
     last = r || S.rests[0];
   return `<div class="oracle-layout"><section class="card wheel-card"><div class="card-head"><div><span class="eyebrow">✧ Ruleta inteligente</span><h2>Deja tu descanso en manos del Oráculo</h2></div></div><div class="wheel" id="wheel"><span class="wheel-label one">VIDEOJUEGO</span><span class="wheel-label two">MANGA</span><span class="wheel-label three">SERIE / ANIME</span><span class="wheel-label four">LECTURA</span><div class="wheel-core">${icon("oracle")}</div></div><span class="eyebrow">Un descanso que encaja contigo</span><p>◷ Tu tiempo disponible　·　✧ Tu progreso　·　▥ Tu catálogo</p></section><aside class="stack"><section class="card"><span class="eyebrow">Configura tu tirada</span><h2>Elige tu pausa</h2><p class="help">Las modalidades y sus costes son fijos.</p><form id="spin-form">${[
@@ -173,12 +177,12 @@ function pantallaOraculo() {
     [60, 280, "Pausa extendida"],
   ]
     .map(
-      ([m, c, l]) =>
-        `<label class="pause-option"><input type="radio" name="minutes" value="${m}" ${m === 15 ? "checked" : ""}><div><strong>${l}</strong><small>${m} minutos</small></div><b class="gold">◉ ${c}</b></label>`,
+      ([m, c, l], indice) =>
+        `<label class="pause-option"><input type="radio" name="minutes" value="${m}" data-cantidad="${opciones[indice].cantidad}" ${m === 15 ? "checked" : ""}><div><strong>${l}</strong><small>${m} minutos · ${opciones[indice].cantidad} ${opciones[indice].cantidad === 1 ? "obra compatible" : "obras compatibles"}</small></div><b class="gold">◉ ${c}</b></label>`,
     )
     .join(
       "",
-    )}<button class="primary wide" ${r || activeTask() ? "disabled" : ""}>✧ Girar la ruleta · <span id="spin-cost">80</span> monedas</button><p class="help" id="spin-help">${activeTask() ? "Pausa la tarea activa antes de descansar." : r ? "Ya estás disfrutando de un descanso." : "Se cobra únicamente si hay una obra compatible."}</p></form></section><section class="card rest-result"><span class="eyebrow">${r ? (r.paused ? "Descanso en pausa" : "Tu descanso está en marcha") : "Última recomendación"}</span><h2>${last ? esc(last.work.title) : "Un descanso bien merecido"}</h2>${last ? `<span class="tag">${types[last.work.type]} · ${last.minutes} min${last.partnerId ? " · Cooperativo" : ""}${r && r.paused ? " · EN PAUSA" : ""}</span>${r ? `<div class="countdown ${r.paused ? "paused" : ""}" data-rest-clock="${r.id}"></div>` : ""}<p class="oracle-text" id="oracle-text">¡Gran trabajo! Disfruta de este tiempo para recargar energía.</p><small id="oracle-source"></small>${r ? `<div style="display:flex;gap:8px;margin:12px 0 8px;"><button class="wide ${r.paused ? "primary" : ""}" data-action="${r.paused ? "resume-rest" : "pause-rest"}" data-id="${r.id}">${r.paused ? "▷ Reanudar descanso" : "⏸ Pausar descanso"}</button><button class="wide ghost danger" data-action="cancel-rest" data-id="${r.id}">Terminar ahora</button></div><p class="help">${r.paused ? "El descanso está pausado. Puedes ausentarte sin perder tu tiempo restante." : "Si tienes que salir, puedes pausar el descanso para reanudarlo después."}</p>` : `<p class="help">${last.cancelled ? "Finalizado antes de tiempo" : "Descanso completado"}</p>`}` : "<p>Completa tareas, gana monedas y descubre qué historia te espera. No se seleccionan obras completadas o en pausa.</p>"}</section></aside></div><section class="card section-title"><div><h3>¿Un descanso en compañía?</h3><p class="help">Invita a un amigo para elegir una obra que tengáis en común.</p></div><button data-page="friends">Ver amigos →</button></section>`;
+    )}<button class="primary wide" ${r || activeTask() ? "disabled" : ""}>✧ Girar la ruleta · <span id="spin-cost">80</span> monedas</button><p class="help" id="spin-help">${activeTask() ? "Pausa la tarea activa antes de descansar." : r ? "Ya estás disfrutando de un descanso." : "Se cobra únicamente si hay una obra compatible."}</p><button type="button" data-page="catalog" id="spin-catalog" hidden>Abrir mi biblioteca</button></form></section><section class="card rest-result"><span class="eyebrow">${r ? (r.paused ? "Descanso en pausa" : "Tu descanso está en marcha") : "Última recomendación"}</span><h2>${last ? esc(last.work.title) : "Un descanso bien merecido"}</h2>${last ? `<span class="tag">${types[last.work.type]} · ${last.minutes} min${last.partnerId ? " · Cooperativo" : ""}${r && r.paused ? " · EN PAUSA" : ""}</span>${r ? `<div class="countdown ${r.paused ? "paused" : ""}" data-rest-clock="${r.id}"></div>` : ""}<p class="oracle-text" id="oracle-text">¡Gran trabajo! Disfruta de este tiempo para recargar energía.</p><small id="oracle-source"></small>${r ? `<div style="display:flex;gap:8px;margin:12px 0 8px;"><button class="wide ${r.paused ? "primary" : ""}" data-action="${r.paused ? "resume-rest" : "pause-rest"}" data-id="${r.id}">${r.paused ? "▷ Reanudar descanso" : "⏸ Pausar descanso"}</button><button class="wide ghost danger" data-action="cancel-rest" data-id="${r.id}">Terminar ahora</button></div><p class="help">${r.paused ? "El descanso está pausado. Puedes ausentarte sin perder tu tiempo restante." : "Si tienes que salir, puedes pausar el descanso para reanudarlo después."}</p>` : `<p class="help">${last.cancelled ? "Finalizado antes de tiempo" : "Descanso completado"}</p>`}` : "<p>Completa tareas, gana monedas y descubre qué historia te espera. No se seleccionan obras completadas o en pausa.</p>"}</section></aside></div><section class="card section-title"><div><h3>¿Un descanso en compañía?</h3><p class="help">Invita a un amigo para elegir una obra que tengáis en común.</p></div><button data-page="friends">Ver amigos →</button></section>`;
 }
 function badges() {
   return S.me.badges.length
@@ -283,8 +287,16 @@ function updateSpin() {
   const minutes = Number(new FormData(form).get("minutes")),
     cost = { 15: 80, 30: 150, 60: 280 }[minutes];
   $("#spin-cost").textContent = cost;
+  const disponible = Number(form.querySelector("input:checked").dataset.cantidad) > 0;
   form.querySelector("button").disabled =
-    !!activeTask() || !!activeRest() || S.me.balance < cost;
+    !!activeTask() || !!activeRest() || S.me.balance < cost || !disponible;
+  $("#spin-catalog").hidden = disponible;
+  if (!disponible) {
+    $("#spin-help").textContent = [...form.querySelectorAll("input")].some(radio => Number(radio.dataset.cantidad) > 0)
+      ? "Elige una pausa con obras compatibles o añade otra obra a tu biblioteca."
+      : "Añade a tu biblioteca una obra pendiente que quepa en la pausa, por ejemplo un manga con capítulos de 10 minutos.";
+    return;
+  }
   if (S.me.balance < cost)
     $("#spin-help").textContent =
       `Necesitas ${cost - S.me.balance} monedas más. Completa tareas para ganarlas.`;

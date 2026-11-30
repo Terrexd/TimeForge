@@ -27,4 +27,14 @@ public class Progreso extends EntidadBase {
     public int season;
     public String platform = "";
     public Instant lastInteraction;
+
+    public boolean admitePausa(int minutos) {
+        return (state == EstadoProgreso.PENDING || state == EstadoProgreso.IN_PROGRESS)
+                && work.minutesPerUnit > 0 && work.minutesPerUnit <= minutos
+                && (work.type != TipoMedio.GAME || minutos == 60 || work.quickSession);
+    }
+
+    public int[] getPausasCompatibles() {
+        return java.util.stream.IntStream.of(15, 30, 60).filter(this::admitePausa).toArray();
+    }
 }
