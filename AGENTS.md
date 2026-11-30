@@ -137,3 +137,7 @@ RF-17 pide justificar el descanso según la tarea previa y su duración. RF-18 p
 Se instaló llama.cpp con Qwen2.5-0.5B-Instruct en el perfil local de Windows. Spring arranca y cierra el motor con TimeForge. Una tirada autenticada con H2 en memoria devolvió una explicación IA_LOCAL para Luna azul tras Repasar Java. Administración registró ORACLE, 865 ms, 98 tokens de entrada, 38 de salida y cero errores. El modelo recibió la duración de 15 minutos y no la repitió en esta respuesta. Pasaron 44 pruebas. Se actualizó el JAR habitual. RF-18 sigue pendiente de una demostración con modelo real.
 
 Al arrancar el JAR final se detectó que el valor por defecto de ADMIN_PASSWORD era demasiado corto para el inicializador. Se dejó vacío el valor por defecto de alta inicial. Las cuentas ya existentes conservan sus credenciales. Se reempaquetó el JAR, se verificó HTTP 200 en 8080 y se comprobó la presencia del motor local.
+
+## Comprobación manual del Oráculo
+
+El usuario puede probar RF-17 haciendo una tirada compatible y observando la fuente de la justificación. En Administración, una nueva fila ORACLE con estado OK, duración y tokens acredita la llamada. Una tirada normal cobra el coste indicado. En esta consulta se comprobó la portada por HTTP sin generar un descanso.
