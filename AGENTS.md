@@ -69,3 +69,7 @@ Javier indicó que todavía no había visto estos recorridos. Se revisaron las p
 ## Recarga de monedas para pruebas
 
 A petición del usuario para probar los descansos y la ruleta, se abonaron 2.000 monedas en la cuenta `admin` (contraseña `admin`), registrando la transacción en el historial de movimientos de su billetera. Saldo verificado en la base de datos local H2.
+
+## Intervenciones del Proyecto Integral II · 30 de noviembre de 2026
+
+Se leyó el enunciado y se documentaron tres refactorizaciones y tres optimizaciones con el registro de uso de IA en [Evidencias de implementación](docs/implementacion-v2.md). Las comprobaciones de tareas y logros consultan menos datos y el catálogo de duraciones reutiliza su patrón de espacios. Pasaron 43 pruebas. El proceso de TimeForge tenía abierto el JAR habitual e impidió el reempaquetado en esa ruta. Se generó el ejecutable con las mismas fuentes en un directorio temporal y se dejó una copia en `target/timeforge-verificado.jar`. Tras cerrar la aplicación se puede regenerar el JAR habitual con Maven.

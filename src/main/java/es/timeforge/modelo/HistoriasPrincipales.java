@@ -3,9 +3,11 @@ package es.timeforge.modelo;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.regex.Pattern;
 
 /** Estimaciones de HowLongToBeat por título. Los tiempos se expresan en horas. */
 public final class HistoriasPrincipales {
+    private static final Pattern ESPACIOS = Pattern.compile("\\s+");
     private static final Map<String, Double> HORAS = cargar();
 
     private HistoriasPrincipales() {}
@@ -15,8 +17,9 @@ public final class HistoriasPrincipales {
     }
 
     public static String normalizar(String titulo) {
-        return titulo.toLowerCase(Locale.ROOT).replace("™", "").replace("®", "")
-                .replace('’', '\'').replace(':', ' ').replaceAll("\\s+", " ").strip();
+        String sinMarcas = titulo.toLowerCase(Locale.ROOT).replace("™", "").replace("®", "")
+                .replace('’', '\'').replace(':', ' ');
+        return ESPACIOS.matcher(sinMarcas).replaceAll(" ").strip();
     }
 
     private static Map<String, Double> cargar() {

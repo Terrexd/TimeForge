@@ -83,6 +83,18 @@ public class Repositorio {
                 Long.class).setParameter(1, user).setParameter(2, since).getSingleResult().intValue();
     }
 
+    public boolean hayTareaEnMarcha(long idUsuario) {
+        return !em.createQuery("select t.id from Tarea t where t.owner.id = :usuario and t.state = :estado", Long.class)
+                .setParameter("usuario", idUsuario).setParameter("estado", EstadoTarea.RUNNING)
+                .setMaxResults(1).getResultList().isEmpty();
+    }
+
+    public long contarObrasCompletadas(long idUsuario) {
+        return em.createQuery("select count(p) from Progreso p where p.owner.id = :usuario and p.state = :estado", Long.class)
+                .setParameter("usuario", idUsuario).setParameter("estado", EstadoProgreso.COMPLETED)
+                .getSingleResult();
+    }
+
     public List<Tarea> tareas(long user) {
         return consultar(Tarea.class, "from Tarea where owner.id = ?1 order by id desc", user);
     }

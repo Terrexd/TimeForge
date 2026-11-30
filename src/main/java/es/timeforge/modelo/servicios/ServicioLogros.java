@@ -38,10 +38,10 @@ public class ServicioLogros {
         if (tasks.size() >= 3
                 && tasks.stream().limit(3).allMatch(t -> t.elapsedSeconds <= t.estimatedMinutes * 60L))
             award(a, "ON_TIME", "A tiempo: 3 tareas puntuales consecutivas");
-        if (repositorio.catalogoPersonal(a.id).stream().anyMatch(p -> p.state == EstadoProgreso.COMPLETED))
+        long obrasCompletadas = repositorio.contarObrasCompletadas(a.id);
+        if (obrasCompletadas >= 1)
             award(a, "FINISHER", "Hasta el final: obra completa");
-        if (repositorio.catalogoPersonal(a.id).stream().filter(p -> p.state == EstadoProgreso.COMPLETED)
-                .count() >= 3)
+        if (obrasCompletadas >= 3)
             award(a, "COLLECTOR", "Coleccionista: 3 obras completas");
     }
 

@@ -87,7 +87,7 @@ public class ServicioTareas {
 
     private void iniciar(Tarea tarea, long idUsuario) {
         require(tarea.state != EstadoTarea.RUNNING, "La tarea ya está en marcha");
-        require(repositorio.tareas(idUsuario).stream().noneMatch(t -> t.state == EstadoTarea.RUNNING),
+        require(!repositorio.hayTareaEnMarcha(idUsuario),
                 "Ya tienes una tarea en marcha. Pausa o finaliza la anterior");
         require(repositorio.descansosActivos(idUsuario, reloj.instant()).isEmpty(),
                 "Finaliza o cancela el descanso antes de trabajar");

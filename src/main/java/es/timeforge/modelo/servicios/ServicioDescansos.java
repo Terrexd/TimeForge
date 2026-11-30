@@ -66,7 +66,7 @@ public class ServicioDescansos {
     private void available(long user, int cost) {
         require(repositorio.billetera(user).balance >= cost,
                 "Saldo insuficiente en una de las billeteras. Completa tareas para ganar monedas");
-        require(repositorio.tareas(user).stream().noneMatch(t -> t.state == EstadoTarea.RUNNING),
+        require(!repositorio.hayTareaEnMarcha(user),
                 "Pausa la tarea activa antes del descanso (ambos usuarios en modo cooperativo)");
         require(repositorio.descansosActivos(user, clock.instant()).isEmpty(),
                 "Ya existe un descanso activo para uno de los participantes");
@@ -114,7 +114,7 @@ public class ServicioDescansos {
         var r = owned.rest(user, id);
         require(!r.cancelled && !r.completed, "El descanso ya ha finalizado");
         require(r.paused, "El descanso no está pausado");
-        require(repositorio.tareas(user).stream().noneMatch(t -> t.state == EstadoTarea.RUNNING),
+        require(!repositorio.hayTareaEnMarcha(user),
                 "Pausa la tarea activa antes de reanudar el descanso");
         r.paused = false;
         r.endsAt = clock.instant().plusSeconds(Math.max(1, r.remainingSeconds));
