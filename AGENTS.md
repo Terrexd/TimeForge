@@ -73,3 +73,7 @@ A petición del usuario para probar los descansos y la ruleta, se abonaron 2.000
 ## Intervenciones del Proyecto Integral II · 30 de noviembre de 2026
 
 Se leyó el enunciado y se documentaron tres refactorizaciones y tres optimizaciones con el registro de uso de IA en [Evidencias de implementación](docs/implementacion-v2.md). Las comprobaciones de tareas y logros consultan menos datos y el catálogo de duraciones reutiliza su patrón de espacios. Pasaron 43 pruebas. El proceso de TimeForge tenía abierto el JAR habitual e impidió el reempaquetado en esa ruta. Se generó el ejecutable con las mismas fuentes en un directorio temporal y se dejó una copia en `target/timeforge-verificado.jar`. Tras cerrar la aplicación se puede regenerar el JAR habitual con Maven.
+
+## Inicio del documento de análisis y diseño v2
+
+Se amplió docs/implementacion-v2.md con la finalidad del proyecto, las responsabilidades del MVC, la persistencia y un caso de estudio que enlaza RF-04, RF-05, RF-06 y RN-02 con las rutas de ControladorTareas. Se conservaron las seis evidencias y su registro de IA. El recorrido descrito se contrastó con el código y los requisitos. Queda por desarrollar el resto de los módulos en el documento.
