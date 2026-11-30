@@ -145,3 +145,7 @@ El usuario puede probar RF-17 haciendo una tirada compatible y observando la fue
 ## Limpieza de dos tareas de prueba
 
 Se eliminaron de H2 las tareas 33 y 65 identificadas en la captura. Se conservaron las dos recomendaciones que apuntaban a la tarea 65, vaciando su referencia opcional en la misma transacción. Se comprobaron cinco tareas restantes, cero filas con los dos identificadores y el reinicio de TimeForge.
+
+## Auditoría integral del documento de requisitos
+
+Se revisaron las secciones 6.1 a 6.16.5, los 24 RF, siete RNF, nueve RN y doce casos de uso. La matriz y las diferencias se encuentran en docs/auditoria-requisitos.md. Pasaron 44 pruebas y se abrieron ocho pantallas autenticadas en Edge. Destacan la finalización sin conexión que solo guarda el ID, la saga sin modelar, el orden de las rachas, la clasificación IA pendiente en local, los detalles de la tarjeta de descanso y la diferencia entre duración de la animación y objetivo de respuesta. Se preservó la implementación para decidir los cambios con el usuario.
