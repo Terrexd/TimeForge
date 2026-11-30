@@ -113,3 +113,5 @@ El panel administrativo registraba cero peticiones externas, errores y tokens. L
 ## Ubicación de la configuración de Gemini
 
 application.properties lee GEMINI_API_KEY del entorno. Al consultarlo, la variable estaba vacía o ausente en el proceso actual, el usuario y el sistema de Windows.
+
+Se revisó de nuevo la configuración local sin imprimir valores. La propiedad de Gemini tiene una edición local y GEMINI_API_KEY sigue sin valor en los tres ámbitos de Windows. Se excluyó el archivo de configuración del commit.
