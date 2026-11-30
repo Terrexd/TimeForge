@@ -105,3 +105,7 @@ La ruleta individual muestra cuatro sectores fijos: Anime, Videojuego, Series y 
 ## Recarga desde Administración
 
 El administrador puede abonar una cantidad entera positiva a su propia billetera desde el panel. La identidad procede de la sesión y cada abono queda registrado como Recarga administrativa. Se mantiene el límite técnico del saldo entero. Una prueba de integración verifica permisos, saldo, movimiento y rechazo de importes no válidos. Pasaron 44 pruebas. En Edge se comprobó el formulario de la instancia local sin abonar monedas reales.
+
+## Consulta sobre peticiones IA
+
+El panel administrativo registraba cero peticiones externas, errores y tokens. Las tres entradas más recientes eran ORACLE con estado DISABLED. El contador excluye las operaciones sin clave de Gemini. Crear un descanso genera la explicación del Oráculo y el botón de etiquetas solicita la clasificación de la sinopsis.
