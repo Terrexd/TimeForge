@@ -12,6 +12,9 @@ if exist "C:\Program Files\Java\jdk-27\bin\java.exe" (
     set "JAVA_CMD=C:\Program Files\Java\jdk-27\bin\java.exe"
 )
 
+powershell -NoProfile -Command "$puerto = 8080; if ($env:PORT) { $puerto = [int]$env:PORT }; $url = 'http://localhost:' + $puerto; try { $pagina = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 -Uri $url -ErrorAction Stop; if ($pagina.Content -match '<title>TimeForge\b') { Write-Host 'TimeForge ya esta en marcha.' $url; Start-Process $url; exit 0 } } catch {}; exit 1"
+if not errorlevel 1 exit /b 0
+
 echo El navegador se abrira cuando TimeForge este listo.
 echo (Para detener la aplicacion, simplemente cierra esta ventana o pulsa Ctrl + C)
 echo.
