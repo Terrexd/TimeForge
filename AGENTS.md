@@ -115,3 +115,5 @@ El panel administrativo registraba cero peticiones externas, errores y tokens. L
 application.properties lee GEMINI_API_KEY del entorno. Al consultarlo, la variable estaba vacía o ausente en el proceso actual, el usuario y el sistema de Windows.
 
 Se revisó de nuevo la configuración local sin imprimir valores. La propiedad de Gemini tiene una edición local y GEMINI_API_KEY sigue sin valor en los tres ámbitos de Windows. Se excluyó el archivo de configuración del commit.
+
+Se confirmó que la propiedad local incluía un valor alternativo para la clave de Gemini. Spring emplea ese valor cuando falta la variable de entorno. La credencial se compartió en el chat y debe revocarse. La comprobación no hizo peticiones a Gemini ni incluyó el archivo de propiedades en el commit.
