@@ -85,3 +85,7 @@ El empaquetado interrumpido había dejado el JAR habitual sin clase principal. M
 ## Giro visible del Oráculo
 
 El formulario de tirada refrescaba la vista en cuanto respondía el servidor. Ahora espera en paralelo la respuesta y el fin de un giro CSS de 1,4 segundos. En Edge, con una respuesta simulada inmediata, se comprobó la transformación durante el giro y una sola petición. Con movimiento reducido se mostró el resultado directamente. Se empaquetó el JAR, se reinició TimeForge y se comprobó el JavaScript servido por HTTP.
+
+## Consulta sobre el apagado manual
+
+Para detener TimeForge desde iniciar.bat se pulsa Ctrl+C en su consola. H2 se cierra con el servidor. Si la consola no está accesible, se puede identificar el proceso Java de TimeForge por su PID antes de finalizarlo desde el Administrador de tareas. Durante la consulta el servidor seguía escuchando en el puerto 8080.
