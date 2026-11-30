@@ -123,3 +123,7 @@ La siguiente comprobación encontró un valor de clave en el commit local vigent
 ## Sincronización de main
 
 Tras actualizar las referencias, origin/main tenía cero commits exclusivos y main tenía siete. Se excluyó de la secuencia saliente el commit local que introdujo una clave y se conservó el contenido final del proyecto. Los cinco commits anteriores se mantuvieron intactos. La clave compartida debe revocarse.
+
+## Uso de Gemini en la entrega
+
+La configuración del repositorio conserva la referencia a la variable de entorno. Para la demostración se puede usar el Oráculo local e identificar la respuesta como local. La revocación de la clave expuesta se gestiona en Google AI Studio y queda sin verificar.
