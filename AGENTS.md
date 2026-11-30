@@ -109,3 +109,7 @@ El administrador puede abonar una cantidad entera positiva a su propia billetera
 ## Consulta sobre peticiones IA
 
 El panel administrativo registraba cero peticiones externas, errores y tokens. Las tres entradas más recientes eran ORACLE con estado DISABLED. El contador excluye las operaciones sin clave de Gemini. Crear un descanso genera la explicación del Oráculo y el botón de etiquetas solicita la clasificación de la sinopsis.
+
+## Ubicación de la configuración de Gemini
+
+application.properties lee GEMINI_API_KEY del entorno. Al consultarlo, la variable estaba vacía o ausente en el proceso actual, el usuario y el sistema de Windows.
