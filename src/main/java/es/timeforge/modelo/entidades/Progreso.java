@@ -34,7 +34,14 @@ public class Progreso extends EntidadBase {
                 && (work.type != TipoMedio.GAME || minutos == 60 || work.quickSession);
     }
 
+    public boolean admitePausaIndividual(int minutos) {
+        return switch (work.type) {
+            case ANIME, GAME, SERIES, MOVIE -> admitePausa(minutos);
+            default -> false;
+        };
+    }
+
     public int[] getPausasCompatibles() {
-        return java.util.stream.IntStream.of(15, 30, 60).filter(this::admitePausa).toArray();
+        return java.util.stream.IntStream.of(15, 30, 60).filter(this::admitePausaIndividual).toArray();
     }
 }

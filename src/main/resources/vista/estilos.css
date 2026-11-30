@@ -883,13 +883,11 @@ progress::-webkit-progress-value {
   border: 9px double #b99ce299;
   border-radius: 50%;
   background: conic-gradient(
-    from -30deg,
-    #633a9270 0deg 60deg,
-    #17687770 60deg 120deg,
-    #773bad65 120deg 180deg,
-    #8b5d3660 180deg 240deg,
-    #3e805c60 240deg 300deg,
-    #572f7f90 300deg
+    from -45deg,
+    #674187 0deg 90deg,
+    #245f6c 90deg 180deg,
+    #754677 180deg 270deg,
+    #6d5035 270deg 360deg
   );
   box-shadow:
     0 0 0 8px #ba94551c,
@@ -937,6 +935,9 @@ progress::-webkit-progress-value {
   padding-top: 12%;
   pointer-events: none;
 }
+.wheel-label:nth-child(2), .wheel[data-angulo="90"] { transform: rotate(90deg); }
+.wheel-label:nth-child(3), .wheel[data-angulo="180"] { transform: rotate(180deg); }
+.wheel-label:nth-child(4), .wheel[data-angulo="270"] { transform: rotate(270deg); }
 .wheel-label span {
   width: 32%;
   font-size: clamp(10px, 1vw, 14px);

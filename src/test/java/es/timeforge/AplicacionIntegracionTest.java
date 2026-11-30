@@ -186,7 +186,7 @@ class AplicacionIntegracionTest {
     }
 
     private Progreso work(long user, String title, int duration) {
-        return catalog.agregarObra(user, new DatosObra(title, TipoMedio.MANGA, "Una historia de aventuras",
+        return catalog.agregarObra(user, new DatosObra(title, TipoMedio.ANIME, "Una historia de aventuras",
                 "Aventura", 20, duration, false));
     }
 

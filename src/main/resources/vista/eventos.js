@@ -370,8 +370,7 @@ document.addEventListener("submit", async (event) => {
         const descanso = await api("/rests", "POST", { minutes: minutos });
         const marco = $("#wheel-frame");
         if (marco) {
-          const sectores = sectoresRuleta(minutos, descanso.work);
-          marco.innerHTML = discoRuleta(sectores, descanso.work);
+          marco.innerHTML = discoRuleta(descanso.work);
           const disco = marco.querySelector(".wheel");
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const final = 1080 + Number(disco.dataset.angulo);
@@ -428,8 +427,6 @@ document.addEventListener("change", (e) => {
   if (e.target.matches("#work-form select[name=type]")) mostrarUnidadesObra();
   if (e.target.name === "minutes") {
     updateSpin();
-    if (!busy && $("#wheel-frame") && !activeRest())
-      $("#wheel-frame").innerHTML = discoRuleta(sectoresRuleta(Number(e.target.value)));
   }
   if (e.target.id === "catalog-type") {
     S.catalogType = e.target.value;

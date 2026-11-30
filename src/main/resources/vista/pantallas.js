@@ -164,24 +164,15 @@ function pantallaCatalogo() {
       "",
     )}</select><button data-action="search-external">⌕ Buscar online</button><button class="lime" data-action="new-work">＋ Añadir obra</button></div><div class="section-title"><div><span class="eyebrow">Mi colección</span><h2>Continúa donde lo dejaste</h2></div><small>${list.length} obras</small></div><div class="catalog-grid" id="catalog-grid">${list.map(tarjetaObra).join("")}</div>${!list.length ? `<div class="card">${empty("Tu biblioteca está por escribir", "Añade videojuegos, lecturas o series. Puedes registrarlos manualmente o buscarlos online.", `<button class="primary" data-action="new-work">Añadir mi primera obra</button>`)}</div>` : ""}<p class="footer-note">Catálogos externos: <a href="https://www.igdb.com" target="_blank" rel="noreferrer">IGDB</a>, <a href="https://store.steampowered.com" target="_blank" rel="noreferrer">Steam</a>, Cinemeta, AniList y <a href="https://jikan.moe" target="_blank" rel="noreferrer">Jikan / MyAnimeList</a>. Las fichas importadas y sus portadas se guardan localmente.</p>`;
 }
-function sectoresRuleta(minutos, ganadora) {
-  const obras = S.catalog.filter(p => p.pausasCompatibles.includes(minutos)).map(p => p.work);
-  // Ocho títulos como máximo para que se puedan leer incluso en móvil.
-  const sectores = obras.slice(0, 8);
-  if (ganadora && !sectores.some(obra => obra.id === ganadora.id))
-    sectores.splice(Math.min(7, sectores.length), 1, ganadora);
-  return sectores;
-}
+const categoriasRuleta = [
+  ["ANIME", "Anime"], ["GAME", "Videojuego"], ["SERIES", "Series"], ["MOVIE", "Películas"],
+];
 
-function discoRuleta(sectores, ganadora) {
-  const colores = ["#674187", "#245f6c", "#754677", "#6d5035", "#336451", "#483f78", "#724151", "#355d76"];
-  const paso = 360 / sectores.length;
-  const indice = sectores.findIndex(obra => obra.id === ganadora?.id);
-  const angulo = indice < 0 ? 0 : (360 - indice * paso) % 360;
-  const fondo = sectores.length ? `background: conic-gradient(from ${-paso / 2}deg, ${sectores.map((_, i) =>
-    `${colores[i]} ${i * paso}deg ${(i + 1) * paso}deg`).join(",")});` : "";
-  return `<div class="wheel" id="wheel" data-angulo="${angulo}" style="${fondo}transform:rotate(${angulo}deg)">
-    ${sectores.map((obra, i) => `<div class="wheel-label" style="transform:rotate(${i * paso}deg)"><span title="${esc(obra.title)}">${esc(obra.title)}</span></div>`).join("")}
+function discoRuleta(obra) {
+  const indice = categoriasRuleta.findIndex(([tipo]) => tipo === obra?.type);
+  const angulo = indice < 0 ? 0 : (360 - indice * 90) % 360;
+  return `<div class="wheel" id="wheel" data-angulo="${angulo}">
+    ${categoriasRuleta.map(([, nombre]) => `<div class="wheel-label"><span>${nombre}</span></div>`).join("")}
     <div class="wheel-core">${icon("oracle")}</div></div>`;
 }
 
@@ -192,7 +183,7 @@ function pantallaOraculo() {
   }));
   const r = activeRest(),
     last = r || S.rests[0];
-  return `<div class="oracle-layout"><section class="card wheel-card"><div class="card-head"><div><span class="eyebrow">✧ Ruleta inteligente</span><h2>Deja tu descanso en manos del Oráculo</h2></div></div><div class="wheel-frame" id="wheel-frame">${discoRuleta(sectoresRuleta(last?.minutes || 15, last?.work), last?.work)}</div><span class="eyebrow">Un descanso que encaja contigo</span><p>◷ Tu tiempo disponible　·　✧ Tu progreso　·　▥ Tu catálogo</p></section><aside class="stack"><section class="card"><span class="eyebrow">Configura tu tirada</span><h2>Elige tu pausa</h2><p class="help">Las modalidades y sus costes son fijos.</p><form id="spin-form">${[
+  return `<div class="oracle-layout"><section class="card wheel-card"><div class="card-head"><div><span class="eyebrow">✧ Ruleta inteligente</span><h2>Deja tu descanso en manos del Oráculo</h2></div></div><div class="wheel-frame" id="wheel-frame">${discoRuleta(last?.work)}</div><span class="eyebrow">Un descanso que encaja contigo</span><p>◷ Tu tiempo disponible　·　✧ Tu progreso　·　▥ Tu catálogo</p></section><aside class="stack"><section class="card"><span class="eyebrow">Configura tu tirada</span><h2>Elige tu pausa</h2><p class="help">Las modalidades y sus costes son fijos.</p><form id="spin-form">${[
     [15, 80, "Pausa corta"],
     [30, 150, "Pausa media"],
     [60, 280, "Pausa extendida"],
@@ -315,7 +306,7 @@ function updateSpin() {
   if (!disponible) {
     $("#spin-help").textContent = [...form.querySelectorAll("input")].some(radio => Number(radio.dataset.cantidad) > 0)
       ? "Elige una pausa con obras compatibles o añade otra obra a tu biblioteca."
-      : "Añade a tu biblioteca una obra pendiente que quepa en la pausa, por ejemplo un manga con capítulos de 10 minutos.";
+      : "Añade a tu biblioteca una obra pendiente que quepa en la pausa, por ejemplo un anime con episodios de 10 minutos.";
     return;
   }
   if (S.me.balance < cost)
