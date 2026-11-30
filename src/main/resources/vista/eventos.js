@@ -365,11 +365,17 @@ document.addEventListener("submit", async (event) => {
         await api("/me", "PUT", data);
         toast("Perfil actualizado.");
         break;
-      case "spin-form":
-        $("#wheel")?.classList.add("spinning");
-        await api("/rests", "POST", { minutes: Number(data.minutes) });
+      case "spin-form": {
+        const ruleta = $("#wheel");
+        ruleta?.classList.add("spinning");
+        const giro = ruleta?.getAnimations().find(a => a.animationName === "spin");
+        await Promise.all([
+          api("/rests", "POST", { minutes: Number(data.minutes) }),
+          giro?.finished.catch(() => {}),
+        ]);
         toast("¡Tu descanso ya está en marcha!");
         break;
+      }
       case "friend-search": {
         const list = await api("/users?q=" + encodeURIComponent(data.q));
         $("#friend-results").innerHTML =

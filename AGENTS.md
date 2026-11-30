@@ -81,3 +81,7 @@ Se amplió docs/implementacion-v2.md con la finalidad del proyecto, las responsa
 ## Reparación del JAR de arranque
 
 El empaquetado interrumpido había dejado el JAR habitual sin clase principal. Maven completó el reempaquetado de Spring Boot en target/timeforge.jar con 43 pruebas aprobadas. Se arrancó mediante iniciar.bat y la portada respondió HTTP 200 en el puerto 8080. El ejecutable habitual vuelve a estar disponible.
+
+## Giro visible del Oráculo
+
+El formulario de tirada refrescaba la vista en cuanto respondía el servidor. Ahora espera en paralelo la respuesta y el fin de un giro CSS de 1,4 segundos. En Edge, con una respuesta simulada inmediata, se comprobó la transformación durante el giro y una sola petición. Con movimiento reducido se mostró el resultado directamente. Se empaquetó el JAR, se reinició TimeForge y se comprobó el JavaScript servido por HTTP.

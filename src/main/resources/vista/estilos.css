@@ -953,7 +953,7 @@ progress::-webkit-progress-value {
   top: 46%;
 }
 .wheel.spinning {
-  animation: spin 1s ease-in-out infinite;
+  animation: spin 1.4s ease-in-out;
 }
 .wheel-card > p {
   font-size: 11px;
