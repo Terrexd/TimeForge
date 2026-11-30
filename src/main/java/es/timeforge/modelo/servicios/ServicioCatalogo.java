@@ -100,6 +100,14 @@ public class ServicioCatalogo {
                 "El progreso actual no puede superar el total de la obra");
         require(juego || datos.state() != EstadoProgreso.COMPLETED || datos.currentUnits() == progreso.work.totalUnits,
                 "Para completar la obra debes alcanzar su total de unidades");
+        if (datos.saga() != null) {
+            String nombre = datos.saga().strip();
+            require(nombre.isEmpty() || (datos.parteSaga() != null && datos.totalSaga() != null
+                    && datos.parteSaga() <= datos.totalSaga()), "Indica la entrega y el total de partes de la saga");
+            progreso.saga = nombre.isEmpty() ? null : nombre;
+            progreso.parteSaga = nombre.isEmpty() ? null : datos.parteSaga();
+            progreso.totalSaga = nombre.isEmpty() ? null : datos.totalSaga();
+        }
         progreso.state = datos.state();
         progreso.currentUnits = datos.currentUnits();
         progreso.volume = datos.volume();

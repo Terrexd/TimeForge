@@ -89,6 +89,21 @@ public class Repositorio {
                 .setMaxResults(1).getResultList().isEmpty();
     }
 
+    public List<Long> titularesConCatalogo() {
+        return em.createQuery("select distinct p.owner.id from Progreso p where p.owner.active = true", Long.class)
+                .getResultList();
+    }
+
+    public boolean tieneSagaCompleta(long usuario) {
+        return !em.createQuery("""
+                select lower(p.saga) from Progreso p where p.owner.id = :usuario and p.saga is not null
+                group by lower(p.saga)
+                having min(p.totalSaga) = max(p.totalSaga)
+                  and count(distinct case when p.state = :completada then p.parteSaga else null end) = max(p.totalSaga)
+                """, String.class).setParameter("usuario", usuario).setParameter("completada", EstadoProgreso.COMPLETED)
+                .setMaxResults(1).getResultList().isEmpty();
+    }
+
     public long contarObrasCompletadas(long idUsuario) {
         return em.createQuery("select count(p) from Progreso p where p.owner.id = :usuario and p.state = :estado", Long.class)
                 .setParameter("usuario", idUsuario).setParameter("estado", EstadoProgreso.COMPLETED)

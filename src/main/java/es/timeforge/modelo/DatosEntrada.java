@@ -29,7 +29,12 @@ public final class DatosEntrada {
 
     public record DatosProgreso(@NotNull EstadoProgreso state,
             @DecimalMin("0") @DecimalMax("100000") double currentUnits, @Min(0) @Max(10000) int volume,
-            @Min(0) @Max(10000) int season, @Size(max = 150) String platform) {
+            @Min(0) @Max(10000) int season, @Size(max = 150) String platform,
+            @Size(max = 100) String saga, @Min(1) @Max(10000) Integer parteSaga,
+            @Min(2) @Max(10000) Integer totalSaga) {
+        public DatosProgreso(EstadoProgreso state, double currentUnits, int volume, int season, String platform) {
+            this(state, currentUnits, volume, season, platform, null, null, null);
+        }
     }
 
     public record DatosDescanso(int minutes, Long friendId) {

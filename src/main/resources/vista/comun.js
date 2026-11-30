@@ -144,6 +144,12 @@ async function api(path, method = "GET", body) {
       S.me = null;
       mostrarAcceso();
     }
+    if (S.me && (response.status === 403 || (response.status === 404 && /^\/(tasks|catalog|rests)\/\d+/.test(path)))) {
+      $("#modal")?.close();
+      S.page = "home";
+      history.replaceState(null, "", "#home");
+      await render();
+    }
     throw error;
   }
   return result;

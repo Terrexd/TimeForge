@@ -1,8 +1,16 @@
 function modal(title, html, cabecera = "") {
   $("#modal-content").innerHTML =
     `${cabecera || `<h2 id="titulo-modal">${title}</h2>`}${html}<p class="error" id="modal-error" role="alert"></p>`;
+  comprobarFormulario($("#modal-content form"));
   if (!$("#modal").open) $("#modal").showModal();
 }
+function comprobarFormulario(form) {
+  if (!form?.matches("#task-form,#work-form,#auth-form,#progress-form")) return;
+  const boton = form.querySelector('button[type="submit"]') || form.querySelector("button.primary");
+  if (boton) boton.disabled = !form.checkValidity();
+}
+document.addEventListener("input", e => comprobarFormulario(e.target.form));
+
 function actions(label = "Guardar") {
   return `<div class="form-actions"><button type="button" data-action="close-modal">Cancelar</button><button class="primary" type="submit">${label}</button></div>`;
 }
@@ -64,9 +72,13 @@ function formularioProgreso(id) {
     <details class="obra-detalles"><summary>Detalles de seguimiento</summary><div class="form-grid">
       ${episodios ? field("Temporada actual", "season", p.season || "", numeroOpcional) : oculto("season", p.season)}
       ${["MANGA","COMIC"].includes(w.type) ? field("Tomo actual", "volume", p.volume || "", numeroOpcional) : oculto("volume", p.volume)}
+      ${field("Saga (opcional)", "saga", p.saga || "", 'maxlength="100"')}
+      ${field("Entrega de la saga", "parteSaga", p.parteSaga || "", 'type="number" min="1" max="10000"')}
+      ${field("Total de entregas", "totalSaga", p.totalSaga || "", 'type="number" min="2" max="10000"')}
       ${field("Plataforma", "platform", p.platform, 'maxlength="150" placeholder="Opcional"')}</div></details>
     ${actions("Guardar progreso")}</form>
     <details class="obra-detalles obra-opciones"><summary>Más sobre esta obra</summary>
+      ${w.tags ? `<p>Etiquetas: ${esc(w.tags)} · Ritmo: ${esc(w.pace)}</p>` : ""}
       ${w.synopsis ? `<p class="obra-sinopsis">${esc(w.synopsis)}</p>` : ""}
       <div class="form-actions"><button data-action="classify" data-id="${p.id}">✧ Sugerir etiquetas con IA</button></div>
       <p class="oracle-text" id="classification" hidden></p></details>`, cabecera);

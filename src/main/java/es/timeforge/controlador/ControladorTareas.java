@@ -70,7 +70,8 @@ public class ControladorTareas {
 
     /** Acciones de ciclo de vida del cronómetro: iniciar o reanudar (start), pausar, cancelar y completar. */
     @PostMapping("/tasks/{id}/{action}")
-    public Tarea accionTarea(Principal sesion, @PathVariable long id, @PathVariable("action") String accion) {
-        return servicioTareas.aplicarAccion(idUsuario(sesion), id, accion);
+    public Tarea accionTarea(Principal sesion, @PathVariable long id, @PathVariable("action") String accion,
+            @RequestParam(required = false) java.time.Instant fin) {
+        return servicioTareas.aplicarAccion(idUsuario(sesion), id, accion, fin);
     }
 }

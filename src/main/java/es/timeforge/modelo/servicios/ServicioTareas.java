@@ -69,6 +69,10 @@ public class ServicioTareas {
     }
 
     public Tarea aplicarAccion(long idUsuario, long id, String accion) {
+        return aplicarAccion(idUsuario, id, accion, null);
+    }
+
+    public Tarea aplicarAccion(long idUsuario, long id, String accion, Instant fin) {
         var usuario = usuarios.locked(idUsuario);
         var tarea = recursos.task(idUsuario, id);
         // Repetir una finalización nunca liquida monedas de nuevo.
@@ -79,7 +83,7 @@ public class ServicioTareas {
         case "start" -> iniciar(tarea, idUsuario);
         case "pause" -> pausar(tarea);
         case "cancel" -> cancelar(tarea);
-        case "complete" -> completar(tarea, usuario);
+        case "complete" -> completar(tarea, usuario, fin);
         default -> throw new ErrorNegocio("Acción de tarea desconocida");
         }
         return tarea;
@@ -98,7 +102,7 @@ public class ServicioTareas {
 
     private void pausar(Tarea tarea) {
         require(tarea.state == EstadoTarea.RUNNING, "La tarea no está en marcha");
-        acumularTiempo(tarea);
+        acumularTiempo(tarea, reloj.instant());
         tarea.state = EstadoTarea.PAUSED;
     }
 
@@ -109,10 +113,17 @@ public class ServicioTareas {
         tarea.state = EstadoTarea.PENDING;
     }
 
-    private void completar(Tarea tarea, Usuario usuario) {
-        acumularTiempo(tarea);
+    private void completar(Tarea tarea, Usuario usuario, Instant fin) {
+        Instant ahora = reloj.instant();
+        Instant cierre = fin == null || fin.isAfter(ahora) ? ahora : fin;
+        require(!cierre.isBefore(tarea.createdAt.truncatedTo(java.time.temporal.ChronoUnit.MILLIS)),
+                "La finalización es anterior a la tarea");
+        if (tarea.startedAt != null)
+            require(!cierre.isBefore(tarea.startedAt.truncatedTo(java.time.temporal.ChronoUnit.MILLIS)),
+                    "La tarea se ha vuelto a iniciar desde la finalización pendiente");
+        acumularTiempo(tarea, cierre);
         tarea.state = EstadoTarea.COMPLETED;
-        tarea.completedAt = reloj.instant();
+        tarea.completedAt = cierre;
         liquidarRecompensa(tarea, usuario);
     }
 
@@ -128,10 +139,10 @@ public class ServicioTareas {
         }
     }
 
-    private void acumularTiempo(Tarea tarea) {
+    private void acumularTiempo(Tarea tarea, Instant fin) {
         if (tarea.startedAt == null)
             return;
-        tarea.elapsedSeconds += Math.max(0, Duration.between(tarea.startedAt, reloj.instant()).toSeconds());
+        tarea.elapsedSeconds += Math.max(0, Duration.between(tarea.startedAt, fin).toSeconds());
         tarea.startedAt = null;
     }
 

@@ -16,8 +16,20 @@ public class Amistad extends EntidadBase {
 
     public long lowId;
     public long highId;
+    @jakarta.persistence.Column(name = "sender_id")
     public long senderId;
+    @jakarta.persistence.Column(name = "receiver_id")
     public long receiverId;
+
+    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.LAZY)
+    @jakarta.persistence.JoinColumn(name = "sender_id", insertable = false, updatable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public Usuario solicitante;
+
+    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.LAZY)
+    @jakarta.persistence.JoinColumn(name = "receiver_id", insertable = false, updatable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public Usuario receptor;
 
     @Enumerated(EnumType.STRING)
     public EstadoAmistad state = EstadoAmistad.PENDING;

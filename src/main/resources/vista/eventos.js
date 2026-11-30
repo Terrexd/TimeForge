@@ -1,6 +1,6 @@
-async function accionTarea(id, action) {
+async function accionTarea(id, action, confirmada = false) {
   if (
-    action === "complete" &&
+    action === "complete" && !confirmada &&
     !S.tasks.find((t) => t.id === Number(id))?.timed
   ) {
     confirmarAccion(
@@ -11,8 +11,10 @@ async function accionTarea(id, action) {
     );
     return;
   }
+  const fin = new Date(now()).toISOString();
+  const ruta = `/tasks/${id}/${action}` + (action === "complete" ? "?fin=" + encodeURIComponent(fin) : "");
   try {
-    const t = await api(`/tasks/${id}/${action}`, "POST");
+    const t = await api(ruta, "POST");
     toast(
       action === "complete"
         ? `Tarea completada. Has ganado ${t.coins} monedas.`
@@ -23,7 +25,7 @@ async function accionTarea(id, action) {
     if (action === "complete" && (e.status === 0 || e.status === 503)) {
       const key = "timeforge.pending." + S.me.id;
       const pending = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!pending.includes(Number(id))) pending.push(Number(id));
+      if (!pending.some(p => (p.id ?? p) === Number(id))) pending.push({ id: Number(id), fin });
       localStorage.setItem(key, JSON.stringify(pending));
       toast(
         "Conexión perdida. La finalización queda pendiente y se reintentará al reconectar.",
@@ -36,16 +38,18 @@ async function reintentarPendientes() {
   if (!S.me || busy) return;
   const key = "timeforge.pending." + S.me.id;
   let pending = JSON.parse(localStorage.getItem(key) || "[]");
-  for (const id of [...pending]) {
+  for (const entrada of [...pending]) {
+    const id = entrada.id ?? entrada;
+    const fecha = entrada.fin ? "?fin=" + encodeURIComponent(entrada.fin) : "";
     try {
-      await api(`/tasks/${id}/complete`, "POST");
-      pending = pending.filter((v) => v !== id);
+      await api(`/tasks/${id}/complete` + fecha, "POST");
+      pending = pending.filter(v => (v.id ?? v) !== id);
       localStorage.setItem(key, JSON.stringify(pending));
       toast("La tarea pendiente se ha sincronizado.");
       await refresh();
     } catch (e) {
       if ([400, 404].includes(e.status)) {
-        pending = pending.filter((v) => v !== id);
+        pending = pending.filter(v => (v.id ?? v) !== id);
         localStorage.setItem(key, JSON.stringify(pending));
         toast(e.message, true);
       }
@@ -110,7 +114,9 @@ document.addEventListener("click", async (event) => {
     try {
       await accionTarea(b.dataset.task, action);
     } catch (e) {
-      toast(e.message, true);
+      if (action === "start" && e.status === 400)
+        modal("No se puede iniciar la tarea", `<p>${esc(e.message)}</p><button data-action="close-modal">Entendido</button>`);
+      else toast(e.message, true);
     } finally {
       busy = false;
     }
@@ -209,8 +215,7 @@ document.addEventListener("click", async (event) => {
         await api("/tasks/" + id, "DELETE");
         break;
       case "manual-complete": {
-        const t = await api("/tasks/" + id + "/complete", "POST");
-        toast(`Tarea completada: ${t.coins} monedas.`);
+        await accionTarea(id, "complete", true);
         break;
       }
       case "confirm-delete-work":
@@ -219,6 +224,8 @@ document.addEventListener("click", async (event) => {
         break;
       case "confirm-cancel-rest":
         await api("/rests/" + id + "/cancel", "POST");
+        S.page = "tasks";
+        history.replaceState(null, "", "#tasks");
         break;
       case "claim":
         await api("/missions/" + id + "/claim", "POST");
@@ -226,6 +233,7 @@ document.addEventListener("click", async (event) => {
         break;
       case "classify": {
         const a = await api("/catalog/" + id + "/classify", "POST");
+        if (a.source !== "FALLBACK") S.catalog = await api("/catalog");
         $("#classification").hidden = false;
         $("#classification").textContent =
           a.text + (a.source === "FALLBACK" ? " (Modo de respaldo)" : "");
@@ -233,15 +241,16 @@ document.addEventListener("click", async (event) => {
         break;
       }
       case "import-work":
-        await api("/catalog/import", "POST", {
+        const importada = await api("/catalog/import", "POST", {
           source: b.dataset.source,
           externalId: Number(id),
         });
+        const yaEstaba = S.catalog.some(p => p.id === importada.id);
         b.textContent = "Añadida";
         b.dataset.guardada = "1";
         close = false;
         await refresh();
-        toast("Obra añadida a tu biblioteca.");
+        toast(yaEstaba ? "Esta obra ya estaba en tu biblioteca." : "Obra añadida a tu biblioteca.");
         break;
       case "add-friend":
         await api("/friends", "POST", { username: b.dataset.username });
@@ -358,6 +367,8 @@ document.addEventListener("submit", async (event) => {
       case "progress-form":
         for (const k of ["currentUnits", "volume", "season"])
           data[k] = Number(data[k]);
+        for (const campo of ["parteSaga", "totalSaga"])
+          data[campo] = data[campo] ? Number(data[campo]) : null;
         await api("/catalog/" + form.dataset.id, "PUT", data);
         toast("Progreso guardado.");
         break;
@@ -377,9 +388,9 @@ document.addEventListener("submit", async (event) => {
           marco.innerHTML = discoRuleta(descanso.work);
           const disco = marco.querySelector(".wheel");
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const final = 1080 + Number(disco.dataset.angulo);
+            const final = 720 + Number(disco.dataset.angulo);
             const giro = disco.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${final}deg)` }],
-              { duration: 2600, easing: "cubic-bezier(.16,.65,.22,1)" });
+              { duration: 850, easing: "cubic-bezier(.16,.65,.22,1)" });
             await giro.finished.catch(() => {});
           }
         }
@@ -496,6 +507,7 @@ function tick() {
 function mostrarAcceso() {
   $("#app").innerHTML =
     `<main class="auth-page"><section class="auth-intro"><div class="brand"><img src="/favicon.svg" alt="">Time<em>Forge</em></div><h1>Forja tu tiempo.<br><span>Disfruta tu recompensa.</span></h1><p>Convierte tus tareas en progreso y tu progreso en tiempo para las historias que te apasionan.</p><div class="auth-steps"><div><strong>01</strong><small>Encuentra tu foco</small></div><div><strong>02</strong><small>Gana monedas</small></div><div><strong>03</strong><small>Disfruta tu pausa</small></div></div></section><section class="card auth-card"><span class="eyebrow">Tu aventura comienza aquí</span><h2>${S.register ? "Crea tu cuenta" : "Bienvenido de nuevo"}</h2><p>${S.register ? "Un espacio para tus metas y tus historias." : "Tu próximo gran paso te está esperando."}</p><form id="auth-form">${field("Nombre de usuario", "username", "", 'required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_]{3,40}" autocomplete="username"')}${S.register ? field("Correo electrónico", "email", "", 'type="email" required maxlength="160" autocomplete="email"') : ""}${field("Contraseña", "password", "", `type="password" required ${S.register ? 'minlength="10" maxlength="72" autocomplete="new-password"' : 'autocomplete="current-password"'}`)}<p class="error" id="auth-error" role="alert"></p><button class="primary wide" type="submit">${S.register ? "Crear cuenta" : "Entrar en TimeForge"} →</button></form><div class="form-actions"><button type="button" class="ghost wide" data-action="toggle-auth">${S.register ? "Ya tengo cuenta · Iniciar sesión" : "¿Tu primera vez? Crea una cuenta"}</button></div><footer>Tus datos se guardan en tu cuenta. Tu biblioteca, tareas y monedas estarán aquí cuando vuelvas.</footer></section></main>`;
+  comprobarFormulario($("#auth-form"));
 }
 window.addEventListener("online", reintentarPendientes);
 setInterval(tick, 1000);

@@ -8,6 +8,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
 @EnableAsync
+@org.springframework.scheduling.annotation.EnableScheduling
 public class AplicacionTimeForge {
     public static void main(String[] args) {
         SpringApplication.run(AplicacionTimeForge.class, args);

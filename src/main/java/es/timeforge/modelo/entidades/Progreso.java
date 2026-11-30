@@ -25,6 +25,9 @@ public class Progreso extends EntidadBase {
     public double currentUnits;
     public int volume;
     public int season;
+    public String saga;
+    public Integer parteSaga;
+    public Integer totalSaga;
     public String platform = "";
     public Instant lastInteraction;
 

@@ -29,7 +29,7 @@ public class RecursosUsuario {
 
     public Descanso rest(long user, long id) {
         var rest = repositorio.buscarPorId(Descanso.class, id);
-        ErrorNegocio.require(rest != null && rest.owner.id == user, "Descanso no disponible");
+        if (rest == null || rest.owner.id != user) throw new ErrorNegocio(404, "Descanso no disponible");
         return rest;
     }
 }
