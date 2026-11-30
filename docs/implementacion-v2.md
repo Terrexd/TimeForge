@@ -1,6 +1,36 @@
-﻿# TimeForge · Evidencias de implementación, versión 2
+# TimeForge · Análisis y diseño, versión 2
 
-Punto de partida: commit `d29be5a`. Este apartado desarrolla las secciones 3.5, 3.6 y 4 del Proyecto Integral II. Los seis cambios se sitúan en el modelo Java del MVC y mantienen los requisitos, las rutas y el esquema de datos.
+**Proyecto intermodular de DAM · Javier Valencia Miranda · 30 de noviembre de 2026**
+
+## Finalidad y alcance
+
+TimeForge conecta el tiempo de concentración con el ocio. El usuario estima cuánto durará una tarea, la cronometra y gana monedas al completarla. Puede canjear su saldo por un descanso de 15, 30 o 60 minutos. La ruleta elige una obra de su biblioteca para ese descanso.
+
+La cuenta reúne las tareas, los movimientos de monedas y el progreso de lectura, visionado o juego. Las misiones y los logros reconocen la actividad acumulada. Los amigos pueden compartir descansos y el administrador dispone de un visor de datos. Este borrador desarrolla el recorrido de tareas y las decisiones de implementación que afectan a sus recompensas y al catálogo. [Requisitos funcionales](requisitos.txt)
+
+## Diseño de la aplicación
+
+| Componente | Responsabilidad en el alta de una tarea |
+|---|---|
+| Vista HTML, CSS y JavaScript | El formulario recoge el título, la estimación y los demás campos. La función `guardarTarea` elige la petición de alta o edición. |
+| Controlador HTTP | `ControladorTareas` obtiene la identidad de la sesión, valida los datos de entrada y pasa la operación al servicio. |
+| Servicio del modelo | `ServicioTareas` asocia la tarea a su propietario, registra la fecha de creación y comprueba que el título tenga contenido. |
+| Repositorio y persistencia | `Repositorio` guarda la entidad mediante JPA. La configuración local utiliza H2 en archivo para conservar los datos entre arranques. |
+
+Una cuenta puede tener varias tareas. Cada tarea conserva su propietario, estimación, estado, segundos acumulados y monedas concedidas. En la biblioteca, la ficha de la obra es compartida y cada usuario tiene su propio progreso. Así, retirar una obra de una biblioteca personal conserva la ficha utilizada por otras cuentas.
+
+## Caso de uso · Completar una tarea de estudio
+
+1. El usuario crea «Repasar bases de datos» con una estimación de 30 minutos. La vista envía `POST /api/tasks` y el servidor guarda la tarea pendiente para esa cuenta (RF-04).
+2. Al pulsar iniciar, la vista envía `POST /api/tasks/{id}/start`. El servicio comprueba si hay otra tarea en marcha o un descanso activo. Si puede empezar, registra el instante de inicio (RF-05).
+3. Si el usuario termina a los 20 minutos, la acción `complete` acumula los segundos y marca la tarea como completada. Con el límite diario disponible, recibe 60 monedas, dos por cada minuto estimado. Si hubiera registrado menos de cinco minutos, recibiría cero (RF-06 y RN-02).
+4. Si se repite la petición de completar, el servicio devuelve la tarea ya terminada y evita un segundo abono.
+
+El ejemplo ilustra la regla de negocio. Las instrucciones de arranque y el recorrido de alta y edición están en el [README](../README.md).
+
+## Evolución del código
+
+Las seis intervenciones siguientes mantienen las rutas y el esquema de datos. Se pueden revisar por separado con `git show 34e9122` para las refactorizaciones y `git show ac51a53` para las optimizaciones.
 
 ## Refactorizaciones
 
@@ -31,4 +61,4 @@ Punto de partida: commit `d29be5a`. Este apartado desarrolla las secciones 3.5, 
 
 ## Comprobación
 
-Maven ejecutó 43 pruebas con cero fallos, errores u omisiones. El JAR de Spring Boot se empaquetó en un directorio temporal con las mismas fuentes porque Windows tenía abierto el JAR habitual. Los costes anteriores describen operaciones y datos transferidos según el código. No se midieron tiempos de respuesta. Para consultar los cambios completos desde el commit que incorpora estas evidencias, ejecutar `git diff d29be5a HEAD -- src/main/java`.
+Maven ejecutó 43 pruebas con cero fallos, errores u omisiones. El JAR de Spring Boot se empaquetó en un directorio temporal con las mismas fuentes porque Windows tenía abierto el JAR habitual. Los costes anteriores describen operaciones y datos transferidos según el código. No se midieron tiempos de respuesta. Para consultar los cambios completos desde el commit que incorpora estas evidencias, ejecutar `git diff d29be5a ac51a53 -- src/main/java`.
