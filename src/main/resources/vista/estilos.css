@@ -871,11 +871,15 @@ progress::-webkit-progress-value {
 .wheel-card .card-head {
   text-align: left;
 }
-.wheel {
+.wheel-frame {
   position: relative;
   width: min(390px, 90%);
-  aspect-ratio: 1;
   margin: 38px auto 24px;
+}
+.wheel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
   border: 9px double #b99ce299;
   border-radius: 50%;
   background: conic-gradient(
@@ -894,24 +898,16 @@ progress::-webkit-progress-value {
   display: grid;
   place-items: center;
 }
-.wheel:before {
+.wheel-frame::after {
   content: "";
   position: absolute;
-  inset: 20%;
-  border: 1px solid #d8bb6c55;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    transparent 0deg 58.5deg,
-    #ffffff16 59deg 60deg
-  );
-}
-.wheel:after {
-  content: "▼";
-  position: absolute;
-  top: -38px;
-  color: #ffe08b;
-  font-size: 44px;
-  filter: drop-shadow(0 4px 7px #0007);
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-inline: 13px solid transparent;
+  border-top: 28px solid #ffe08b;
+  filter: drop-shadow(0 3px 3px #0009);
+  pointer-events: none;
 }
 .wheel-core {
   border-radius: 27px;
@@ -934,26 +930,22 @@ progress::-webkit-progress-value {
 }
 .wheel-label {
   position: absolute;
-  font-size: 10px;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12%;
+  pointer-events: none;
+}
+.wheel-label span {
+  width: 32%;
+  font-size: clamp(10px, 1vw, 14px);
   font-weight: 700;
-  letter-spacing: 1px;
-}
-.wheel-label.one {
-  top: 11%;
-}
-.wheel-label.two {
-  right: 5%;
-  top: 46%;
-}
-.wheel-label.three {
-  bottom: 10%;
-}
-.wheel-label.four {
-  left: 5%;
-  top: 46%;
-}
-.wheel.spinning {
-  animation: spin 1.4s ease-in-out;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 .wheel-card > p {
   font-size: 11px;
@@ -1628,7 +1620,7 @@ dialog h2 {
   .stats {
     grid-template-columns: 1fr 1fr;
   }
-  .wheel {
+  .wheel-frame {
     width: 90%;
   }
   .wheel-card {

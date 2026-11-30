@@ -97,3 +97,7 @@ El registro mostraba el error H2 90020 al lanzar una segunda instancia mientras 
 ## Compatibilidad antes de girar el Oráculo
 
 La biblioteca expone las pausas compatibles de cada progreso usando la misma regla que la tirada. El formulario muestra cuántas obras caben en cada duración y desactiva la tirada vacía con acceso a la biblioteca. En Edge, la cuenta admin tenía 0, 1 y 5 obras para 15, 30 y 60 minutos respectivamente. Se comprobaron los tres botones de opción sin gastar monedas. Pasaron 43 pruebas, se verificó la sintaxis JavaScript y se arrancó el JAR actualizado.
+
+## Flecha fija y resultado de la ruleta
+
+La flecha pertenece al marco y el disco gira de forma independiente. Cada sector muestra un título. El disco usa la obra devuelta por la API para detener su sector bajo la flecha y recuperar esa posición al refrescar el resultado. La vista limita la presentación a ocho títulos e incluye siempre la obra ganadora. Edge verificó con una respuesta simulada que el disco se animaba y que el título bajo la flecha coincidía con la recomendación después del refresco. Maven superó 43 pruebas y se arrancó el JAR actualizado.

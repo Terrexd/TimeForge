@@ -366,13 +366,20 @@ document.addEventListener("submit", async (event) => {
         toast("Perfil actualizado.");
         break;
       case "spin-form": {
-        const ruleta = $("#wheel");
-        ruleta?.classList.add("spinning");
-        const giro = ruleta?.getAnimations().find(a => a.animationName === "spin");
-        await Promise.all([
-          api("/rests", "POST", { minutes: Number(data.minutes) }),
-          giro?.finished.catch(() => {}),
-        ]);
+        const minutos = Number(data.minutes);
+        const descanso = await api("/rests", "POST", { minutes: minutos });
+        const marco = $("#wheel-frame");
+        if (marco) {
+          const sectores = sectoresRuleta(minutos, descanso.work);
+          marco.innerHTML = discoRuleta(sectores, descanso.work);
+          const disco = marco.querySelector(".wheel");
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const final = 1080 + Number(disco.dataset.angulo);
+            const giro = disco.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${final}deg)` }],
+              { duration: 2600, easing: "cubic-bezier(.16,.65,.22,1)" });
+            await giro.finished.catch(() => {});
+          }
+        }
         toast("¡Tu descanso ya está en marcha!");
         break;
       }
@@ -410,7 +417,6 @@ document.addEventListener("submit", async (event) => {
   } finally {
     busy = false;
     if (button) button.disabled = false;
-    $("#wheel")?.classList.remove("spinning");
     if (form.id === "spin-form") updateSpin();
   }
 });
@@ -420,7 +426,11 @@ document.addEventListener("change", (e) => {
     cargarCatalogoExterno();
   }
   if (e.target.matches("#work-form select[name=type]")) mostrarUnidadesObra();
-  if (e.target.name === "minutes") updateSpin();
+  if (e.target.name === "minutes") {
+    updateSpin();
+    if (!busy && $("#wheel-frame") && !activeRest())
+      $("#wheel-frame").innerHTML = discoRuleta(sectoresRuleta(Number(e.target.value)));
+  }
   if (e.target.id === "catalog-type") {
     S.catalogType = e.target.value;
     render();
