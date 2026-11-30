@@ -117,3 +117,9 @@ application.properties lee GEMINI_API_KEY del entorno. Al consultarlo, la variab
 Se revisó de nuevo la configuración local sin imprimir valores. La propiedad de Gemini tiene una edición local y GEMINI_API_KEY sigue sin valor en los tres ámbitos de Windows. Se excluyó el archivo de configuración del commit.
 
 Se confirmó que la propiedad local incluía un valor alternativo para la clave de Gemini. Spring emplea ese valor cuando falta la variable de entorno. La credencial se compartió en el chat y debe revocarse. La comprobación no hizo peticiones a Gemini ni incluyó el archivo de propiedades en el commit.
+
+La siguiente comprobación encontró un valor de clave en el commit local vigente. Se retiró el valor del archivo versionado, conservando la referencia a la variable de entorno. El historial anterior conserva el valor. No se verificó la revocación ni se envió una petición externa.
+
+## Sincronización de main
+
+Tras actualizar las referencias, origin/main tenía cero commits exclusivos y main tenía siete. Se excluyó de la secuencia saliente el commit local que introdujo una clave y se conservó el contenido final del proyecto. Los cinco commits anteriores se mantuvieron intactos. La clave compartida debe revocarse.
