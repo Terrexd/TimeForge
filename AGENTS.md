@@ -127,3 +127,7 @@ Tras actualizar las referencias, origin/main tenía cero commits exclusivos y ma
 ## Uso de Gemini en la entrega
 
 La configuración del repositorio conserva la referencia a la variable de entorno. Para la demostración se puede usar el Oráculo local e identificar la respuesta como local. La revocación de la clave expuesta se gestiona en Google AI Studio y queda sin verificar.
+
+## Revisión de requisitos de IA
+
+RF-17 pide justificar el descanso según la tarea previa y su duración. RF-18 pide inferir etiquetas y ritmo desde la sinopsis. RF-24 pide monitorizar peticiones, tiempos y errores. RNF-02 y RNF-03 exigen respuesta asíncrona del Oráculo y respaldo ante fallo. La demostración local solo acredita el respaldo. Quedan pendientes evidencias reales de generación y clasificación mediante un servicio autorizado.
