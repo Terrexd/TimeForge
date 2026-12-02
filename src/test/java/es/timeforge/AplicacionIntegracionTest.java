@@ -532,6 +532,19 @@ class AplicacionIntegracionTest {
     }
 
     @Test
+    void listaDeAmigosMuestraElPerfilDeAmbasPartes() {
+        var a = account();
+        var b = account();
+        social.request(a.id, b.username);
+        // Cada listado carga las amistades con sus usuarios; el perfil debe conservar el id del otro.
+        var recibida = social.list(b.id).getFirst();
+        assertEquals(true, recibida.get("incoming"));
+        assertEquals(a.id, ((Map<?, ?>) recibida.get("profile")).get("id"));
+        var enviada = social.list(a.id).getFirst();
+        assertEquals(b.id, ((Map<?, ?>) enviada.get("profile")).get("id"));
+    }
+
+    @Test
     void individualRouletteCanAssignReading() {
         var a = account();
         fund(a.id);

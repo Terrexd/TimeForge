@@ -21,12 +21,13 @@ public class Amistad extends EntidadBase {
     @jakarta.persistence.Column(name = "receiver_id")
     public long receiverId;
 
-    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.LAZY)
+    // EAGER evita proxies de Usuario: las entidades usan campos públicos y un proxy sin inicializar devuelve id nulo.
+    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.EAGER)
     @jakarta.persistence.JoinColumn(name = "sender_id", insertable = false, updatable = false)
     @com.fasterxml.jackson.annotation.JsonIgnore
     public Usuario solicitante;
 
-    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.LAZY)
+    @jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.EAGER)
     @jakarta.persistence.JoinColumn(name = "receiver_id", insertable = false, updatable = false)
     @com.fasterxml.jackson.annotation.JsonIgnore
     public Usuario receptor;

@@ -8,6 +8,8 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 
 **Causa.** El commit `1406e4a` declaró en `Amistad` las relaciones con `Usuario` sobre `sender_id` y `receiver_id`, de modo que Hibernate crea claves foráneas hacia `tf_user`. `ServicioSocial.request` guarda la amistad nueva antes de asignar el emisor y el receptor. El INSERT lleva `receiver_id = 0` y la base lo rechaza. En la aplicación esto impide enviar solicitudes de amistad a cuentas con las que nunca hubo una solicitud anterior. Por tanto, RF-21, RF-22, CU-09 y RN-06 quedan bloqueados para amistades nuevas.
 
+**Segundo fallo, encontrado en el navegador.** La lista de amigos (`GET /api/friends`) devolvía error 500 en cuanto existía una solicitud. Las relaciones LAZY de `Amistad` hacían que `buscarPorId(Usuario)` devolviera un proxy con `id` nulo. Se corrigió el 2 de diciembre pasándolas a EAGER, con una prueba de regresión. Pasan 50 pruebas.
+
 ## Requisitos funcionales · 6.4
 
 | RF | Resultado | Evidencia o diferencia |
