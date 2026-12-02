@@ -22,7 +22,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 | 08 · Alta de obras | Implementado | Alta manual con tipo, título, géneros y sinopsis. |
 | 09 · Progreso | Implementado | Horas y plataforma, tomos y capítulos, temporadas y episodios. Nuevos campos de saga. |
 | 10 · Estados | Implementado | Pendiente, En curso, En pausa y Completado. |
-| 11 · Búsqueda externa | Proveedor cambiado | Jikan y AniList para anime y manga. IGDB y Steam sustituyen a RAWG. Cinemeta para cine y series. Proveedores reales sin verificar en esta revisión. |
+| 11 · Búsqueda externa | Implementado | Jikan y AniList para anime y manga. IGDB y Steam sustituyen a RAWG. Cinemeta para cine y series. Proveedores reales sin verificar en esta revisión. |
 | 12 · Saldo | Implementado | Cabecera y billetera con historial. |
 | 13 · Canje | Implementado | 15/80, 30/150 y 60/280 fijos en el servidor. |
 | 14 · Ruleta | Implementado | Pondera la inactividad y la proximidad al final. Desde el 2 de diciembre, la ruleta individual incluye manga, cómic y libro en siete sectores. Aplica la misma compatibilidad por duración que la tirada cooperativa. |
@@ -61,7 +61,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 - **CU-07.** Resuelto. La tarjeta muestra portada y progreso, y «Terminar ahora» vuelve a Mis tareas.
 - **6.9, validación.** Los formularios de registro, tarea, obra y progreso desactivan el botón mientras son inválidos y marcan en rojo los campos inválidos. La reimportación avisa si la obra ya estaba.
 - **6.9, recursos y permisos.** Un 403, o un 404 sobre tarea, obra o descanso, cierra el modal y vuelve a Inicio.
-- **Incoherencias del texto.** Siguen en `requisitos.txt`: el flujo principal de CU-04 describe la compra de un descanso, CU-07 y 6.9 citan 45 minutos y 3 monedas, y 6.14 y RF-11 nombran RAWG.
+- **Incoherencias del texto.** Corregidas en `requisitos.txt` el 2 de diciembre. CU-04 describe el cronómetro de la tarea. CU-07 y 6.9 usan las tres modalidades fijas. RF-11 y 6.14 nombran los proveedores actuales.
 
 ## Modelo, arquitectura y tecnologías · 6.10 a 6.16
 
@@ -75,5 +75,5 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.
 2. ~~Lecturas en la ruleta individual~~ Resuelto: se incluyen en siete sectores y una prueba de integración lo comprueba.
 3. ~~Pruebas de `fin`, `SAGA_COMPLETA`, `ON_TIME` y `CLASSIFY`~~ Resuelto: cuatro pruebas de integración y 49 pruebas aprobadas.
-4. Corregir en el documento las incoherencias de CU-04, CU-07, 6.9 y RAWG.
+4. ~~Incoherencias de CU-04, CU-07, 6.9 y RAWG~~ Resuelto en `requisitos.txt`. Falta trasladarlo al documento original.
 5. Validar MySQL, los proveedores reales, Linux y macOS, y la latencia.

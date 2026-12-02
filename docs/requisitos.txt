@@ -250,8 +250,9 @@ series/animes.
 El sistema permitirá asignar y cambiar el estado de cualquier título del catálogo entre: Pendiente, 
 En curso, En pausa y Completado. 
 ●​ RF-11 — Filtrar y buscar en el backlog​
-El sistema permitirá buscar y sincronizar títulos de videojuegos, manga y anime consumiendo 
-APIs externas de catálogo (RAWG y Jikan), persistiendo los datos básicos y portadas localmente 
+El sistema permitirá buscar y sincronizar títulos de videojuegos, manga, anime, series y películas 
+consumiendo APIs externas de catálogo (IGDB y Steam para videojuegos; Jikan y AniList para manga 
+y anime; Cinemeta para series y películas), persistiendo los datos básicos y portadas localmente 
 para agilizar la gestión del backlog.  
 Módulo 4: Economía de Ocio y Ruleta (Gacha) 
 ●​ RF-12 — Consultar balance de la billetera virtual​
@@ -484,20 +485,16 @@ Precondiciones:
 ●​ Debe existir al menos una tarea registrada en estado Pendiente. 
 ●​ No debe haber otro temporizador de tarea activo ni una sesión de descanso en curso. 
 Flujo principal: 
-1.​ 1. El usuario accede a la sección de descansos/ruleta. 
-2.​ 2. El sistema muestra el saldo disponible y las modalidades fijas de descanso (15 min / 
-80 monedas, 30 min / 150 monedas, 60 min / 280 monedas). 
-3.​ 3. El usuario selecciona la modalidad deseada y solicita la tirada. 
-4.​ 4. El sistema valida que el saldo de la billetera sea igual o superior al coste y comprueba 
-que existen obras en el catálogo compatibles con esa duración. 
-5.​ 5. El sistema ejecuta el descuento de monedas de forma atómica en la base de datos 
-(RNF-05) y selecciona la obra mediante el algoritmo ponderado. 
-6.​ 6. El sistema muestra de inmediato la obra seleccionada en pantalla e inicia la cuenta 
-atrás regresiva. 
-7.​ 7. De forma paralela y asíncrona, el sistema invoca al Oráculo de IA (CU-08) para 
-generar la justificación contextual; al recibir respuesta, la incrusta en la tarjeta de 
-descanso. 
-8.​ 8. Al agotarse el temporizador, el sistema emite un aviso sonoro/visual de finalización. 
+1.​ El usuario accede a la sección de tareas o al temporizador. 
+2.​ El sistema muestra las tareas pendientes con su estimación de tiempo. 
+3.​ El usuario selecciona una tarea e inicia el temporizador. 
+4.​ El sistema comprueba que no haya otro temporizador de tarea activo ni una sesión de 
+descanso en curso y registra el instante de inicio. 
+5.​ El sistema muestra el tiempo transcurrido frente al tiempo estimado. 
+6.​ El usuario marca la tarea como finalizada. 
+7.​ El sistema calcula el tiempo real invertido y liquida la recompensa según RN-02, 
+acreditando las monedas de forma atómica en la base de datos (RNF-05). 
+8.​ El sistema muestra las monedas obtenidas y actualiza el saldo y el historial de tareas. 
 Flujos alternativos: 
 ●​ FA-01: El usuario pausa el temporizador de la tarea de forma momentánea. El sistema 
 congela el recuento y permite reanudarlo cuando el usuario lo indique. 
@@ -527,8 +524,8 @@ Precondiciones:
 curso. 
 Flujo principal: 
 1.​ El usuario accede a la sección de descansos/ruleta. 
-2.​ El sistema muestra el saldo disponible y las modalidades de descanso (ej. descanso 
-corto de 15 minutos o descanso largo de 45 minutos). 
+2.​ El sistema muestra el saldo disponible y las tres modalidades fijas de descanso (15 min / 
+80 monedas, 30 min / 150 monedas, 60 min / 280 monedas). 
 3.​ El usuario selecciona el tipo de descanso y confirma el gasto de monedas. 
 4.​ El sistema deduce el coste en monedas de la cuenta del usuario. 
 5.​ El sistema filtra las obras del catálogo que encajen en el tiempo del descanso y ejecuta 
@@ -592,8 +589,8 @@ muestra un mensaje informativo: "El elemento seleccionado ya no está disponible
 redirigiendo a la vista principal. 
 3. Operaciones no permitidas y problemas de permisos 
 ●​ Intento de tirada en la ruleta sin monedas suficientes: 
-○​ Situación: El usuario solicita un descanso de 45 minutos que cuesta 3 monedas teniendo 
-un saldo de 1 o 0 monedas. 
+○​ Situación: El usuario solicita una pausa extendida de 60 minutos, que cuesta 280 monedas, 
+teniendo un saldo de 100 monedas. 
 ○​ Tratamiento del sistema: El botón de tirada permanece bloqueado y, en caso de forzarse 
 la petición, el servidor devuelve un error de validación indicando: "Saldo insuficiente. 
 Completa tareas para ganar más monedas". 
@@ -1060,8 +1057,9 @@ Javier Valencia Miranda ​ ​ ​ ​ ​ ​ ​ ​ ​ 30
  
 ●​ API de Inteligencia Artificial (OpenAI / Google Gemini): Integración con modelos de lenguaje 
 para generar las justificaciones y recomendaciones contextuales de "El Oráculo". 
-●​ APIs de Catálogos Multimedia (RAWG / Jikan): Servicios externos para la búsqueda y 
-extracción automatizada de metadatos, portadas e información de videojuegos, anime y manga. 
+●​ APIs de Catálogos Multimedia (IGDB y Steam para videojuegos; Jikan y AniList para anime y 
+manga; Cinemeta para series y películas): Servicios externos para la búsqueda y extracción 
+automatizada de metadatos, portadas e información de las obras. 
 Postman: Utilidad para la prueba y depuración de llamadas HTTP contra los endpoints y APIs externas. 
  
  
