@@ -161,3 +161,7 @@ Javier decidió corregir el alta de amistades, incluir las lecturas en la ruleta
 **Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores). Pasan 45 pruebas. Falta comprobar la rueda en el navegador.
 
 **Pruebas de regresión.** Cuatro pruebas de integración nuevas cubren tres casos de fin: el guardado sin conexión, uno futuro (se limita al reloj del servidor) y uno anterior al inicio (se rechaza). También cubren ON_TIME por orden de finalización, SAGA_COMPLETA con entregas incompletas y la clasificación local de etiquetas y ritmo, con un ritmo inválido que activa el respaldo. Un `@MockitoBean` de ModeloLocal sustituye a llama.cpp y, sin configurar, se comporta como un motor ausente. Pasan 49 pruebas. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
+
+## Documento del Proyecto Integral II · 2 de diciembre de 2026
+
+Javier pidió documentar el trabajo con el formato de la primera entrega y responder al enunciado del Proyecto Integral II. El resultado es [docs/TimeForge-Proyecto-Integral-II.docx](docs/TimeForge-Proyecto-Integral-II.docx), de nueve páginas. Sigue los apartados 3.1 a 3.6, 4, 5 y 6 del enunciado. Incluye los cambios respecto a la versión 1, las fichas de R1–R3 y O1–O3 con sus cinco puntos y el registro de doce usos de IA (Codex y Claude Code). LibreOffice lo convirtió a PDF y se revisaron todas las páginas y la numeración del índice. La fila 1 del registro, en la que Codex genera la estructura MVC, procede de la memoria del proyecto y Javier debe confirmarla.
