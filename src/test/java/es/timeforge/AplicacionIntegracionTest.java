@@ -556,6 +556,16 @@ class AplicacionIntegracionTest {
     }
 
     @Test
+    void losLibrosNoEntranEnLaRuleta() {
+        var a = account();
+        fund(a.id);
+        var libro = catalog.agregarObra(a.id, new DatosObra("Novela" + a.id, TipoMedio.BOOK,
+                "Una novela", "Drama", 30, 10, false));
+        assertArrayEquals(new int[0], libro.getPausasCompatibles());
+        assertThrows(ErrorNegocio.class, () -> rests.spin(a.id, 15, null));
+    }
+
+    @Test
     void activeTaskAndRestAreExclusive() {
         var a = account();
         fund(a.id);

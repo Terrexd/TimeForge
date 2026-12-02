@@ -167,7 +167,7 @@ function pantallaCatalogo() {
 // Un sector por formato. El orden debe coincidir con los giros de .wheel-label y .wheel[data-sector] en estilos.css.
 const categoriasRuleta = [
   ["ANIME", "Anime"], ["GAME", "Videojuego"], ["SERIES", "Series"], ["MOVIE", "Películas"],
-  ["MANGA", "Manga"], ["COMIC", "Cómic"], ["BOOK", "Libro"],
+  ["MANGA", "Manga"], ["COMIC", "Cómic"],
 ];
 
 function discoRuleta(obra) {

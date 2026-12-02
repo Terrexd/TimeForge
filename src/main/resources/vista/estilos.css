@@ -882,16 +882,15 @@ progress::-webkit-progress-value {
   aspect-ratio: 1;
   border: 9px double #b99ce299;
   border-radius: 50%;
-  /* Siete sectores de 51.43°: Anime, Videojuego, Series, Películas, Manga, Cómic y Libro. */
+  /* Seis sectores de 60°: Anime, Videojuego, Series, Películas, Manga y Cómic. */
   background: conic-gradient(
-    from -25.71deg,
-    #674187 0.00deg 51.43deg,
-    #245f6c 51.43deg 102.86deg,
-    #754677 102.86deg 154.29deg,
-    #6d5035 154.29deg 205.71deg,
-    #2f5f43 205.71deg 257.14deg,
-    #3b4a8c 257.14deg 308.57deg,
-    #7a3a4c 308.57deg 360.00deg
+    from -30deg,
+    #674187 0deg 60deg,
+    #245f6c 60deg 120deg,
+    #754677 120deg 180deg,
+    #6d5035 180deg 240deg,
+    #2f5f43 240deg 300deg,
+    #3b4a8c 300deg 360deg
   );
   box-shadow:
     0 0 0 8px #ba94551c,
@@ -939,18 +938,16 @@ progress::-webkit-progress-value {
   padding-top: 12%;
   pointer-events: none;
 }
-.wheel-label:nth-child(2) { transform: rotate(51.43deg); }
-.wheel-label:nth-child(3) { transform: rotate(102.86deg); }
-.wheel-label:nth-child(4) { transform: rotate(154.29deg); }
-.wheel-label:nth-child(5) { transform: rotate(205.71deg); }
-.wheel-label:nth-child(6) { transform: rotate(257.14deg); }
-.wheel-label:nth-child(7) { transform: rotate(308.57deg); }
-.wheel[data-sector="1"] { transform: rotate(308.57deg); }
-.wheel[data-sector="2"] { transform: rotate(257.14deg); }
-.wheel[data-sector="3"] { transform: rotate(205.71deg); }
-.wheel[data-sector="4"] { transform: rotate(154.29deg); }
-.wheel[data-sector="5"] { transform: rotate(102.86deg); }
-.wheel[data-sector="6"] { transform: rotate(51.43deg); }
+.wheel-label:nth-child(2) { transform: rotate(60deg); }
+.wheel-label:nth-child(3) { transform: rotate(120deg); }
+.wheel-label:nth-child(4) { transform: rotate(180deg); }
+.wheel-label:nth-child(5) { transform: rotate(240deg); }
+.wheel-label:nth-child(6) { transform: rotate(300deg); }
+.wheel[data-sector="1"] { transform: rotate(300deg); }
+.wheel[data-sector="2"] { transform: rotate(240deg); }
+.wheel[data-sector="3"] { transform: rotate(180deg); }
+.wheel[data-sector="4"] { transform: rotate(120deg); }
+.wheel[data-sector="5"] { transform: rotate(60deg); }
 .wheel-label span {
   width: 24%;
   font-size: clamp(9px, 0.85vw, 13px);

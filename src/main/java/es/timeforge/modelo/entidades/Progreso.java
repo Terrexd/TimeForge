@@ -31,8 +31,10 @@ public class Progreso extends EntidadBase {
     public String platform = "";
     public Instant lastInteraction;
 
+    /** Los libros no participan en la ruleta: sus sectores son Anime, Videojuego, Series, Películas, Manga y Cómic. */
     public boolean admitePausa(int minutos) {
-        return (state == EstadoProgreso.PENDING || state == EstadoProgreso.IN_PROGRESS)
+        return work.type != TipoMedio.BOOK
+                && (state == EstadoProgreso.PENDING || state == EstadoProgreso.IN_PROGRESS)
                 && work.minutesPerUnit > 0 && work.minutesPerUnit <= minutos
                 && (work.type != TipoMedio.GAME || minutos == 60 || work.quickSession);
     }

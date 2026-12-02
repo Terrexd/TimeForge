@@ -100,7 +100,7 @@ La biblioteca expone las pausas compatibles de cada progreso usando la misma reg
 
 ## Flecha fija y resultado de la ruleta
 
-La ruleta individual tiene siete sectores fijos: Anime, Videojuego, Series, Películas, Manga, Cómic y Libro. El 2 de diciembre de 2026, Javier decidió incluir las lecturas para cumplir RF-14. La flecha pertenece al marco. El disco termina en el sector del tipo recomendado, y el título de la obra aparece en la tarjeta de resultado. La tirada individual y la cooperativa aplican la misma compatibilidad (`Progreso.admitePausa`). El CSS fija los giros según `data-sector`, porque 360/7 no es entero, y la animación usa `data-angulo`. Una prueba de integración comprueba que un manga de 10 minutos por capítulo sale en una pausa de 15 minutos.
+La ruleta individual tiene seis sectores fijos: Anime, Videojuego, Series, Películas, Manga y Cómic. El 2 de diciembre de 2026, Javier decidió incluir las lecturas para cumplir RF-14 y después retirar Libro porque solo usa manga. `Progreso.admitePausa` excluye los libros, que siguen pudiendo guardarse en la biblioteca, y la prueba `losLibrosNoEntranEnLaRuleta` lo cubre. Pasan 52 pruebas. La flecha pertenece al marco. El disco termina en el sector del tipo recomendado, y el título de la obra aparece en la tarjeta de resultado. La tirada individual y la cooperativa aplican la misma compatibilidad (`Progreso.admitePausa`). El CSS fija los giros según `data-sector`, y la animación usa `data-angulo`. Una prueba de integración comprueba que un manga de 10 minutos por capítulo sale en una pausa de 15 minutos.
 
 ## Recarga desde Administración
 
@@ -158,7 +158,7 @@ Javier decidió corregir el alta de amistades, incluir las lecturas en la ruleta
 
 **Alta de amistades.** Se corrigió: ahora request asigna emisor, receptor, fecha y estado antes de guardar. Pasan las 44 pruebas.
 
-**Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores). Pasan 45 pruebas. Falta comprobar la rueda en el navegador.
+**Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores); más tarde se retiró Libro y quedan seis. Pasan 45 pruebas. Falta comprobar la rueda en el navegador.
 
 **Pruebas de regresión.** Cuatro pruebas de integración nuevas cubren tres casos de fin: el guardado sin conexión, uno futuro (se limita al reloj del servidor) y uno anterior al inicio (se rechaza). También cubren ON_TIME por orden de finalización, SAGA_COMPLETA con entregas incompletas y la clasificación local de etiquetas y ritmo, con un ritmo inválido que activa el respaldo. Un `@MockitoBean` de ModeloLocal sustituye a llama.cpp y, sin configurar, se comporta como un motor ausente. Pasan 49 pruebas. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
 
@@ -171,3 +171,5 @@ Después se subió el mismo .docx a Google Drive de Javier convertido a Google D
 ## Mejora del README · 2 de diciembre de 2026
 
 Javier eligió ampliar el README para quien lo abre por primera vez. Se añadieron las funciones, las tecnologías y las reglas clave (monedas, precios de los descansos y ruleta). También se explica el arranque con iniciar.bat o Maven, la cuenta de administración (`ADMIN_USER` y `ADMIN_PASSWORD`, al menos 10 caracteres), el apagado, la tabla de variables de entorno, el perfil MySQL y una tabla con los documentos de docs/. Las variables y valores por defecto se contrastaron con application.properties, application-mysql.properties, AdministradorInicial e iniciar.bat. No se modificó código.
+
+El documento del Proyecto Integral II todavía describe la ruleta con siete sectores (apartados 5 y 6 y fila 11 del registro). Hay que actualizarlo si Javier lo confirma.
