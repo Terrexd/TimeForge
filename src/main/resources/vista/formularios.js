@@ -80,7 +80,7 @@ function formularioProgreso(id) {
     <details class="obra-detalles obra-opciones"><summary>Más sobre esta obra</summary>
       ${w.tags ? `<p>Etiquetas: ${esc(w.tags)} · Ritmo: ${esc(w.pace)}</p>` : ""}
       ${w.synopsis ? `<p class="obra-sinopsis">${esc(w.synopsis)}</p>` : ""}
-      <div class="form-actions"><button data-action="classify" data-id="${p.id}">✧ Sugerir etiquetas con IA</button></div>
+      ${S.me.ia ? `<div class="form-actions"><button data-action="classify" data-id="${p.id}">✧ Sugerir etiquetas con IA</button></div>` : ""}
       <p class="oracle-text" id="classification" hidden></p></details>`, cabecera);
   actualizarEditorProgreso($("#progress-form"));
 }

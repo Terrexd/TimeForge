@@ -21,9 +21,11 @@ public class ModeloLocal {
     private Process proceso;
     private String url;
 
-    public ModeloLocal(ClienteJson cliente, @Value("${timeforge.ia-local:true}") boolean habilitado) {
+    public ModeloLocal(ClienteJson cliente, @Value("${timeforge.ia:false}") boolean ia,
+            @Value("${timeforge.ia-local:true}") boolean habilitado) {
         this.cliente = cliente;
-        if (!habilitado) return;
+        // El motor solo arranca si la IA general y el modelo local están activados.
+        if (!ia || !habilitado) return;
         boolean windows = System.getProperty("os.name").startsWith("Windows");
         Path defecto = windows && System.getenv("LOCALAPPDATA") != null
                 ? Path.of(System.getenv("LOCALAPPDATA"), "TimeForge", "ia")

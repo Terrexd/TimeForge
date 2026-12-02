@@ -1,6 +1,7 @@
 package es.timeforge.controlador;
 
 import es.timeforge.modelo.entidades.*;
+import es.timeforge.modelo.integraciones.Oraculo;
 import es.timeforge.modelo.repositorio.Repositorio;
 import es.timeforge.modelo.servicios.ServicioUsuarios;
 import es.timeforge.modelo.servicios.ErrorNegocio;
@@ -26,8 +27,10 @@ public class ControladorUsuarios {
     private final Repositorio repositorio;
     private final ServicioUsuarios accounts;
     private final Clock clock;
+    private final Oraculo oraculo;
 
-    public ControladorUsuarios(Repositorio repositorio, ServicioUsuarios accounts, Clock clock) {
+    public ControladorUsuarios(Repositorio repositorio, ServicioUsuarios accounts, Clock clock, Oraculo oraculo) {
+        this.oraculo = oraculo;
         this.repositorio = repositorio;
         this.accounts = accounts;
         this.clock = clock;
@@ -64,6 +67,8 @@ public class ControladorUsuarios {
         result.put("role", account.role);
         result.put("balance", repositorio.billetera(id).balance);
         result.put("serverNow", clock.instant());
+        // La vista oculta las funciones de IA cuando están desactivadas.
+        result.put("ia", oraculo.habilitada());
         return result;
     }
 

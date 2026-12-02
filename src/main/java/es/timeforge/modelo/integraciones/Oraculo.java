@@ -19,10 +19,13 @@ public class Oraculo {
     private final Clock clock;
     private final String key, model;
     private final ModeloLocal local;
+    private final boolean habilitada;
 
     public Oraculo(ClienteJson r, Repositorio s, TransactionTemplate t, Clock c, ModeloLocal local,
-            @Value("${timeforge.gemini-key}") String k, @Value("${timeforge.gemini-model}") String m) {
+            @Value("${timeforge.gemini-key}") String k, @Value("${timeforge.gemini-model}") String m,
+            @Value("${timeforge.ia:false}") boolean habilitada) {
         this.local = local;
+        this.habilitada = habilitada;
         remote = r;
         repositorio = s;
         tx = t;
@@ -34,7 +37,14 @@ public class Oraculo {
     public record Answer(String text, String source) {
     }
 
+    /** Indica si la IA está activada con la propiedad timeforge.ia. */
+    public boolean habilitada() {
+        return habilitada;
+    }
+
     public Answer ask(String operation, String prompt, String fallback) {
+        // Con la IA desactivada se responde con el texto predeterminado y no se registra ninguna petición.
+        if (!habilitada) return new Answer(fallback, "FALLBACK");
         long start = System.nanoTime();
         var call = new LlamadaIA();
         call.operation = operation;
@@ -108,6 +118,7 @@ public class Oraculo {
     }
 
     public Answer classify(long user, long progressId) {
+        ErrorNegocio.require(habilitada, "La clasificación con IA no está disponible en esta versión");
         String synopsis = tx.execute(status -> {
             var p = repositorio.buscarPorId(Progreso.class, progressId);
             ErrorNegocio.require(p != null && p.owner.id == user, "Obra no disponible");

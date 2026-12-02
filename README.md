@@ -12,6 +12,10 @@ Con un JDK 21 o superior, abre PowerShell en la carpeta del proyecto y ejecuta:
 
 Abre [TimeForge en tu navegador](http://localhost:8080). La primera ejecución descarga las dependencias de Maven. Por defecto se utiliza H2 y los datos se guardan en `.data/`. El perfil `mysql` permite usar MySQL con los ajustes de `application-mysql.properties`.
 
+## Inteligencia artificial
+
+La IA está desactivada en esta entrega y se incorporará en el siguiente apartado. Mientras tanto, el Oráculo muestra un mensaje predeterminado en cada descanso. Se ocultan el botón **Sugerir etiquetas con IA** y las métricas de IA de Administración, y no se arranca el motor local. Para reactivarla, define `TIMEFORGE_IA=true` antes de arrancar. Si el modelo local está instalado, también se puede indicar una clave con `GEMINI_API_KEY`.
+
 ## Consultar la base de datos
 
 Con TimeForge en marcha, inicia sesión con una cuenta de administración y abre **Administración → Consultar la base de datos**. También puedes abrir el [visor de la base de datos](http://localhost:8080/bbdd) directamente. Elige una tabla para ver sus filas en páginas de 50 registros.

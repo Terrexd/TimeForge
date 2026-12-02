@@ -89,6 +89,10 @@ Se probó en Edge headless, controlado por CDP, con un JAR nuevo, H2 en memoria 
 
 El primer intento encontró el error 500 de la lista de amigos, corregido en `98f17e8`. Si TimeForge se lanza desde Git Bash, el proceso llama-server termina y el Oráculo responde con el respaldo. Desde PowerShell o `iniciar.bat` funciona.
 
+## IA desactivada para esta entrega
+
+A petición del autor, RF-17, RF-18 y RF-24 quedan desactivados hasta el siguiente apartado, con la propiedad `timeforge.ia=false`. El descanso sigue funcionando con el mensaje predeterminado de RNF-03. El código y sus pruebas se conservan. El recorrido anterior se hizo con la IA activada.
+
 ## Decisiones pendientes
 
 1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.

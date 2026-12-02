@@ -50,7 +50,7 @@ const pages = {
   admin: [
     "Administración",
     "Control del sistema",
-    "Gestiona cuentas y supervisa el servicio de IA.",
+    "Gestiona las cuentas y la billetera de administración.",
   ],
 };
 function shell(content) {
@@ -261,14 +261,15 @@ async function pantallaBilletera() {
 async function pantallaAdministracion() {
   const [users, ai] = await Promise.all([
     api("/admin/users"),
-    api("/admin/ai"),
+    // Las métricas de IA solo se consultan si la IA está activada.
+    S.me.ia ? api("/admin/ai") : null,
   ]);
   if (S.page !== "admin") return;
   $("#page-content").innerHTML = `<section class="card"><h2>Añadir monedas a mi billetera</h2>
     <form id="recarga-admin"><label class="field">Cantidad de monedas
     <input type="number" name="cantidad" min="1" max="${2147483647 - S.me.balance}" step="1" required></label>
     <button class="primary" type="submit">Añadir monedas</button></form></section>
-    <p><a href="/bbdd">Consultar la base de datos</a></p><div class="stats">${[
+    <p><a href="/bbdd">Consultar la base de datos</a></p>${ai ? `<div class="stats">${[
     ["Peticiones IA", ai.metrics.requests],
     ["Errores", ai.metrics.errors],
     ["Latencia media", Math.round(ai.metrics.averageMs) + " ms"],
@@ -283,7 +284,7 @@ async function pantallaAdministracion() {
     )
     .join(
       "",
-    )}</div><section class="card"><h2>Cuentas</h2><div class="table-wrap"><table><thead><tr><th>Usuario</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${users.map((u) => `<tr><td>${esc(u.username)} · ${u.role}</td><td>${esc(u.email)}</td><td>${u.active ? "Activa" : "Suspendida"}</td><td>${u.role === "ADMIN" ? "Administrador" : `<button class="small" data-action="admin-user" data-id="${u.id}" data-operation="${u.active ? "SUSPEND" : "REACTIVATE"}">${u.active ? "Suspender" : "Reactivar"}</button><button class="small danger" data-action="admin-user" data-id="${u.id}" data-operation="DELETE">Dar de baja</button>`}</td></tr>`).join("")}</tbody></table></div></section><section class="card section-title"><div class="table-wrap"><h2>Últimas llamadas de IA</h2><table><thead><tr><th>Fecha</th><th>Operación</th><th>Estado</th><th>Duración</th><th>Tokens</th></tr></thead><tbody>${ai.calls.map((c) => `<tr><td>${date(c.createdAt)}</td><td>${c.operation}</td><td>${c.outcome}</td><td>${c.durationMs} ms</td><td>${c.inputTokens} / ${c.outputTokens}</td></tr>`).join("")}</tbody></table></div></section>`;
+    )}</div>` : ""}<section class="card"><h2>Cuentas</h2><div class="table-wrap"><table><thead><tr><th>Usuario</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${users.map((u) => `<tr><td>${esc(u.username)} · ${u.role}</td><td>${esc(u.email)}</td><td>${u.active ? "Activa" : "Suspendida"}</td><td>${u.role === "ADMIN" ? "Administrador" : `<button class="small" data-action="admin-user" data-id="${u.id}" data-operation="${u.active ? "SUSPEND" : "REACTIVATE"}">${u.active ? "Suspender" : "Reactivar"}</button><button class="small danger" data-action="admin-user" data-id="${u.id}" data-operation="DELETE">Dar de baja</button>`}</td></tr>`).join("")}</tbody></table></div></section><section class="card section-title"><div class="table-wrap"><h2>Últimas llamadas de IA</h2><table><thead><tr><th>Fecha</th><th>Operación</th><th>Estado</th><th>Duración</th><th>Tokens</th></tr></thead><tbody>${ai.calls.map((c) => `<tr><td>${date(c.createdAt)}</td><td>${c.operation}</td><td>${c.outcome}</td><td>${c.durationMs} ms</td><td>${c.inputTokens} / ${c.outputTokens}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 async function cargarOraculo() {
   const r = activeRest() || S.rests[0];
@@ -295,7 +296,7 @@ async function cargarOraculo() {
       $("#oracle-source").textContent =
         rec.source === "IA_LOCAL" ? "Justificación generada por IA local" : rec.source === "GEMINI"
           ? "Justificación generada por IA"
-          : "Mensaje de respaldo · la IA puede no estar configurada";
+          : S.me.ia ? "Mensaje de respaldo · la IA puede no estar configurada" : "Mensaje predeterminado";
     }
   } catch (e) {
     toast(e.message, true);

@@ -1,5 +1,6 @@
 package es.timeforge.controlador;
 
+import es.timeforge.modelo.integraciones.Oraculo;
 import es.timeforge.modelo.repositorio.Repositorio;
 import es.timeforge.modelo.servicios.ServicioUsuarios;
 import es.timeforge.modelo.servicios.ErrorNegocio;
@@ -25,8 +26,11 @@ public class ControladorAdministracion {
     private final ServicioUsuarios accounts;
 
     private final ServicioBilletera billeteras;
+    private final Oraculo oraculo;
 
-    public ControladorAdministracion(Repositorio repositorio, ServicioUsuarios accounts, ServicioBilletera billeteras) {
+    public ControladorAdministracion(Repositorio repositorio, ServicioUsuarios accounts, ServicioBilletera billeteras,
+            Oraculo oraculo) {
+        this.oraculo = oraculo;
         this.billeteras = billeteras;
         this.repositorio = repositorio;
         this.accounts = accounts;
@@ -69,6 +73,7 @@ public class ControladorAdministracion {
     @Transactional(readOnly = true)
     public Map<String, Object> consultarMetricasIA(Principal principal) {
         user(principal);
+        if (!oraculo.habilitada()) throw new ErrorNegocio(404, "Las métricas de IA están desactivadas");
         return Map.of("metrics", repositorio.metricasIA(), "calls", repositorio.llamadasIA());
     }
 }
