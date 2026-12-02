@@ -72,7 +72,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 
 ## Decisiones pendientes
 
-1. Corregir el alta de amistades, asignando emisor y receptor antes de guardar, y recuperar las 44 pruebas.
+1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.
 2. Decidir si la ruleta individual incluye lecturas (manga, cómic y libro) o si se documenta la exclusión.
 3. Añadir pruebas para `fin`, `SAGA_COMPLETA`, el orden de `ON_TIME` y la interpretación de `CLASSIFY`.
 4. Corregir en el documento las incoherencias de CU-04, CU-07, 6.9 y RAWG.

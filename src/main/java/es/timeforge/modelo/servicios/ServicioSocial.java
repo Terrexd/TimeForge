@@ -30,16 +30,18 @@ public class ServicioSocial {
         var f = repositorio.amistad(user, target.id);
         require(f == null || f.state == EstadoAmistad.REJECTED,
                 "Ya existe una amistad o solicitud entre ambos");
-        if (f == null) {
+        boolean nueva = f == null;
+        if (nueva) {
             f = new Amistad();
             f.lowId = Math.min(user, target.id);
             f.highId = Math.max(user, target.id);
-            repositorio.guardar(f);
         }
+        // Emisor y receptor se asignan antes de guardar: sus columnas son claves foráneas a Usuario.
         f.senderId = user;
         f.receiverId = target.id;
         f.createdAt = clock.instant();
         f.state = EstadoAmistad.PENDING;
+        if (nueva) repositorio.guardar(f);
         return f;
     }
 

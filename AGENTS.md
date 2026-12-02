@@ -150,4 +150,8 @@ Se eliminaron de H2 las tareas 33 y 65 identificadas en la captura. Se conservar
 
 Javier pidió leer de nuevo los requisitos y los documentos y comprobar la aplicación. Se revisaron 6.1 a 6.16.5 frente al commit 1406e4a. Ese commit había corregido la finalización sin conexión, las sagas, el orden de ON_TIME, la generación semanal de misiones, la clasificación local, las FK de Amistad, la portada y el progreso en el descanso, y la validación y redirección de 6.9. La matriz actualizada está en docs/auditoria-requisitos.md.
 
-Maven ejecutó 44 pruebas: 42 aprobadas y 2 con error en las cooperativas. ServicioSocial.request guarda la amistad antes de asignar sender y receiver, y la nueva FK rechaza receiver_id = 0. Esto rompe RF-21 y RF-22 para amistades nuevas. Quedan pendientes las siguientes decisiones del usuario: corregir ese fallo, incluir o no las lecturas en la ruleta individual (RF-14), añadir pruebas para fin, SAGA_COMPLETA, ON_TIME y CLASSIFY, y corregir las incoherencias del documento. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
+Maven ejecutó 44 pruebas: 42 aprobadas y 2 con error en las cooperativas. ServicioSocial.request guardaba la amistad antes de asignar sender y receiver, y la nueva FK rechazaba receiver_id = 0.
+
+Javier decidió corregir el alta de amistades, incluir las lecturas en la ruleta individual, añadir pruebas para fin, SAGA_COMPLETA, ON_TIME y CLASSIFY, corregir las incoherencias de requisitos.txt y probar en el navegador. Cada tarea lleva su commit.
+
+**Alta de amistades.** Se corrigió: ahora request asigna emisor, receptor, fecha y estado antes de guardar. Pasan las 44 pruebas. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
