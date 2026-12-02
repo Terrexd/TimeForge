@@ -2,15 +2,77 @@
 
 TimeForge convierte el tiempo dedicado a tus tareas en monedas que puedes gastar en descansos. Durante cada descanso, la ruleta elige una obra de tu biblioteca. Proyecto intermodular de DAM de Javier Valencia Miranda.
 
+## Qué puedes hacer
+
+- **Tareas.** Crear, editar y borrar tareas con una estimación en minutos, y cronometrarlas con inicio, pausa, reanudación y fin.
+- **Monedas y billetera.** Cada tarea cronometrada da monedas según su puntualidad. La billetera guarda todos los ingresos y gastos.
+- **Biblioteca de ocio.** Videojuegos, anime, series, películas, manga, cómics y libros, con alta manual o búsqueda online y el progreso de cada obra.
+- **Descansos y ruleta.** Canjear un descanso de 15, 30 o 60 minutos. La ruleta elige una obra que quepa en ese tiempo, y el descanso se puede pausar y reanudar.
+- **Misiones y logros.** Misiones semanales con recompensa e insignias de constancia, puntualidad y sagas completadas.
+- **Amigos.** Solicitudes de amistad, perfil público y tiradas cooperativas sobre las obras que tenéis en común.
+- **Administración.** Suspender, reactivar y dar de baja cuentas, recargar la billetera de administración y consultar la base de datos.
+
+## Tecnologías
+
+| Capa | Tecnología |
+| --- | --- |
+| Servidor | Java 21 o superior, Spring Boot 3.5 (web, JPA, Security y Validation) y Maven Wrapper |
+| Base de datos | H2 en archivo, en modo de compatibilidad con MySQL, o MySQL con el perfil `mysql` |
+| Interfaz | HTML, CSS y JavaScript sin frameworks, servidos por Spring Boot |
+| Catálogo externo | IGDB o Steam (videojuegos), AniList y Jikan (anime y manga) y Cinemeta (series y películas) |
+| Pruebas | JUnit 5, Spring Boot Test y Mockito |
+
+## Reglas clave
+
+- **Monedas.** Una tarea da 2 monedas por minuto estimado si se han cronometrado al menos cinco minutos. Terminarla a tiempo o antes da el 100 %. Cada 5 % de retraso resta dos puntos porcentuales, con un mínimo del 20 %. Las tareas dan como máximo 1.500 monedas al día.
+- **Descansos.** Cuestan 80 monedas (15 min), 150 (30 min) o 280 (60 min). No se puede iniciar un descanso con una tarea en marcha, ni una tarea durante un descanso.
+- **Ruleta.** Tiene siete sectores: Anime, Videojuego, Series, Películas, Manga, Cómic y Libro. Solo participan las obras que caben en la duración del descanso. Pesan más las que llevan tiempo sin tocarse y las que están casi terminadas.
+
 ## Ejecutar el proyecto
 
-Con un JDK 21 o superior, abre PowerShell en la carpeta del proyecto y ejecuta:
+Necesitas un JDK 21 o superior. Hay dos formas de arrancar TimeForge:
+
+- **Doble clic en `iniciar.bat`.** Arranca el JAR de `target/` y abre el navegador cuando el servidor está listo. Si TimeForge ya está en marcha, solo abre el navegador. Antes hay que generar el JAR con `.\mvnw.cmd clean package`.
+- **Desde PowerShell**, en la carpeta del proyecto:
+
+  ```powershell
+  .\mvnw.cmd spring-boot:run
+  ```
+
+Después abre [TimeForge en tu navegador](http://localhost:8080). La primera ejecución descarga las dependencias de Maven. Los datos se guardan en `.data/` con H2.
+
+Para detener el servidor, pulsa `Ctrl + C` o cierra la ventana de la consola. H2 se cierra con él.
+
+### Cuenta de administración
+
+En el primer arranque no existe ninguna cuenta de administración. Para crearla, define `ADMIN_USER` y `ADMIN_PASSWORD` antes de arrancar. La contraseña necesita al menos 10 caracteres. Si ese usuario ya existe, no se modifica.
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+$env:ADMIN_USER = "admin"; $env:ADMIN_PASSWORD = "una-clave-larga"; .\mvnw.cmd spring-boot:run
 ```
 
-Abre [TimeForge en tu navegador](http://localhost:8080). La primera ejecución descarga las dependencias de Maven. Por defecto se utiliza H2 y los datos se guardan en `.data/`. El perfil `mysql` permite usar MySQL con los ajustes de `application-mysql.properties`.
+### Variables de entorno
+
+Puedes definirlas en la consola o en un archivo `.env` en la raíz del proyecto, que no se sube a Git.
+
+| Variable | Para qué sirve | Valor por defecto |
+| --- | --- | --- |
+| `PORT` | Puerto del servidor | `8080` |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | Crear la cuenta de administración inicial | `admin` y vacía (no se crea) |
+| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Conexión a la base de datos | H2 en `.data/timeforge` |
+| `TIMEFORGE_IA` | Activar el Oráculo y la clasificación con IA | `false` |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Usar Gemini como modelo de IA | vacía y `gemini-2.5-flash` |
+| `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET` | Buscar videojuegos en IGDB en lugar de Steam | vacías |
+
+### Usar MySQL
+
+Crea la base de datos `timeforge` y un usuario con permisos para crear tablas y vistas. Después arranca con el perfil `mysql`:
+
+```powershell
+$env:DB_PASSWORD = "tu-clave"; .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=mysql"
+```
+
+Por defecto se conecta a `localhost:3306` con el usuario `timeforge`. Los ajustes están en `application-mysql.properties`.
 
 ## Inteligencia artificial
 
@@ -72,4 +134,12 @@ Para localizar otra función, abre el [directorio de controladores](src/main/jav
 
 Para ejecutar las [pruebas](src/test/java/es/timeforge) usa `.\mvnw.cmd test`. Para generar el archivo que utiliza `iniciar.bat`, ejecuta `.\mvnw.cmd clean package`.
 
-Consulta el [documento de análisis y requisitos](docs/requisitos.txt) y el [prototipo de la interfaz](https://clink-epic-93348728.figma.site).
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [Proyecto Integral II](docs/TimeForge-Proyecto-Integral-II.docx) | Documento de análisis y diseño v2: entorno, estructura, funcionalidades, refactorizaciones, optimizaciones y registro de uso de IA. |
+| [Requisitos](docs/requisitos.txt) | Documento de análisis y requisitos de la versión 1, con las correcciones posteriores. |
+| [Auditoría de requisitos](docs/auditoria-requisitos.md) | Comprobación de cada requisito frente a la aplicación y lo que queda pendiente. |
+| [Evidencias de implementación](docs/implementacion-v2.md) | Detalle de las refactorizaciones y optimizaciones con su código. |
+| [Prototipo de la interfaz](https://clink-epic-93348728.figma.site) | Diseño original en Figma. |
