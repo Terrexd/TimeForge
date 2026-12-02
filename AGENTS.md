@@ -156,4 +156,6 @@ Javier decidió corregir el alta de amistades, incluir las lecturas en la ruleta
 
 **Alta de amistades.** Se corrigió: ahora request asigna emisor, receptor, fecha y estado antes de guardar. Pasan las 44 pruebas.
 
-**Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores). Pasan 45 pruebas. Falta comprobar la rueda en el navegador. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
+**Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores). Pasan 45 pruebas. Falta comprobar la rueda en el navegador.
+
+**Pruebas de regresión.** Cuatro pruebas de integración nuevas cubren tres casos de fin: el guardado sin conexión, uno futuro (se limita al reloj del servidor) y uno anterior al inicio (se rechaza). También cubren ON_TIME por orden de finalización, SAGA_COMPLETA con entregas incompletas y la clasificación local de etiquetas y ritmo, con un ritmo inválido que activa el respaldo. Un `@MockitoBean` de ModeloLocal sustituye a llama.cpp y, sin configurar, se comporta como un motor ausente. Pasan 49 pruebas. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.

@@ -3,6 +3,8 @@ package es.timeforge;
 import com.fasterxml.jackson.databind.*;
 import es.timeforge.modelo.entidades.*;
 import es.timeforge.modelo.integraciones.ClienteJson;
+import es.timeforge.modelo.integraciones.ModeloLocal;
+import es.timeforge.modelo.integraciones.Oraculo;
 import es.timeforge.modelo.repositorio.Repositorio;
 import es.timeforge.modelo.servicios.*;
 import es.timeforge.modelo.DatosEntrada.*;
@@ -15,9 +17,13 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.*;
 import org.springframework.context.annotation.*;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.*;
 import org.springframework.transaction.support.TransactionTemplate;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -192,6 +198,112 @@ class AplicacionIntegracionTest {
     @BeforeEach
     void resetClock() {
         clock.instant = Instant.parse("2026-11-16T09:00:00Z");
+    }
+
+    /** Sustituye a llama.cpp: sin configurar responde como si el motor local no existiera. */
+    @MockitoBean
+    ModeloLocal modeloLocal;
+    @Autowired
+    Oraculo oraculo;
+
+    private void cronometrar(long user, Tarea tarea, long segundos) {
+        tasks.aplicarAccion(user, tarea.id, "start");
+        clock.advance(segundos);
+        tasks.aplicarAccion(user, tarea.id, "complete");
+    }
+
+    private List<String> logros(long user) {
+        return tx.execute(s -> repositorio.insignias(user).stream().map(i -> i.code).toList());
+    }
+
+    @Test
+    void finalizacionSinConexionLiquidaConElInstanteGuardado() {
+        var a = account();
+        var tarea = task(a.id, 30);
+        tasks.aplicarAccion(a.id, tarea.id, "start");
+        Instant inicio = clock.instant();
+        // El cliente terminó a los 20 minutos, pero la red volvió una hora después.
+        clock.advance(3600);
+        var hecha = tasks.aplicarAccion(a.id, tarea.id, "complete", inicio.plusSeconds(1200));
+        assertEquals(1200, hecha.elapsedSeconds);
+        assertEquals(inicio.plusSeconds(1200), hecha.completedAt);
+        assertEquals(60, hecha.coins);
+
+        // Un instante futuro se limita al reloj del servidor.
+        var futura = task(a.id, 30);
+        tasks.aplicarAccion(a.id, futura.id, "start");
+        clock.advance(600);
+        var limitada = tasks.aplicarAccion(a.id, futura.id, "complete", clock.instant().plusSeconds(3600));
+        assertEquals(600, limitada.elapsedSeconds);
+
+        // No se admite un fin anterior al último inicio del cronómetro.
+        var anterior = task(a.id, 30);
+        tasks.aplicarAccion(a.id, anterior.id, "start");
+        Instant antesDelInicio = clock.instant().minusSeconds(60);
+        assertThrows(ErrorNegocio.class, () -> tasks.aplicarAccion(a.id, anterior.id, "complete", antesDelInicio));
+    }
+
+    @Test
+    void rachaPuntualSigueElOrdenDeFinalizacion() {
+        var a = account();
+        var primera = task(a.id, 10);
+        var segunda = task(a.id, 10);
+        var tercera = task(a.id, 10);
+        var ultimaCreada = task(a.id, 10);
+        // La tarea de mayor ID se termina primero y con retraso; las tres siguientes, a tiempo.
+        cronometrar(a.id, ultimaCreada, 900);
+        cronometrar(a.id, primera, 400);
+        cronometrar(a.id, segunda, 400);
+        assertFalse(logros(a.id).contains("ON_TIME"));
+        cronometrar(a.id, tercera, 400);
+        assertTrue(logros(a.id).contains("ON_TIME"));
+    }
+
+    @Test
+    void sagaCompletaExigeTodasLasEntregas() {
+        var a = account();
+        String saga = "Trilogía " + a.id;
+        var uno = work(a.id, "Saga uno " + a.id, 10);
+        var dos = work(a.id, "Saga dos " + a.id, 10);
+        var suelta = work(a.id, "Obra suelta " + a.id, 10);
+        catalog.actualizarProgreso(a.id, uno.id, new DatosProgreso(EstadoProgreso.COMPLETED, 20, 0, 0, "", saga, 1, 3));
+        catalog.actualizarProgreso(a.id, dos.id, new DatosProgreso(EstadoProgreso.COMPLETED, 20, 0, 0, "", saga, 2, 3));
+        catalog.actualizarProgreso(a.id, suelta.id, new DatosProgreso(EstadoProgreso.COMPLETED, 20, 0, 0, ""));
+        // Tres obras completadas no bastan si a la saga le falta una entrega.
+        assertTrue(logros(a.id).contains("COLLECTOR"));
+        assertFalse(logros(a.id).contains("SAGA_COMPLETA"));
+        var tres = work(a.id, "Saga tres " + a.id, 10);
+        catalog.actualizarProgreso(a.id, tres.id,
+                new DatosProgreso(EstadoProgreso.COMPLETED, 20, 0, 0, "", saga.toUpperCase(), 3, 3));
+        assertTrue(logros(a.id).contains("SAGA_COMPLETA"));
+    }
+
+    @Test
+    void clasificacionLocalGuardaEtiquetasYRitmo() throws Exception {
+        var a = account();
+        var p = work(a.id, "Clasificable " + a.id, 10);
+        when(modeloLocal.configurado()).thenReturn(true);
+        when(modeloLocal.generar(eq("CLASSIFY"), anyString())).thenReturn(json.readTree("""
+                {"choices":[{"message":{"content":"{\\"etiquetas\\":\\"aventura, amistad\\",\\"ritmo\\":\\"Rápido\\"}"}}],
+                 "usage":{"prompt_tokens":50,"completion_tokens":12}}
+                """));
+        var respuesta = oraculo.classify(a.id, p.id);
+        assertEquals("IA_LOCAL", respuesta.source());
+        assertEquals("aventura, amistad|Rápido", etiquetasYRitmo(p.id));
+
+        // Un ritmo fuera de Lento, Medio o Rápido activa el respaldo y conserva la clasificación anterior.
+        when(modeloLocal.generar(eq("CLASSIFY"), anyString())).thenReturn(json.readTree("""
+                {"choices":[{"message":{"content":"{\\"etiquetas\\":\\"misterio\\",\\"ritmo\\":\\"Frenético\\"}"}}]}
+                """));
+        assertEquals("FALLBACK", oraculo.classify(a.id, p.id).source());
+        assertEquals("aventura, amistad|Rápido", etiquetasYRitmo(p.id));
+    }
+
+    private String etiquetasYRitmo(long progreso) {
+        return tx.execute(s -> {
+            var obra = repositorio.buscarPorId(Progreso.class, progreso).work;
+            return obra.tags + "|" + obra.pace;
+        });
     }
 
     private Usuario account() {

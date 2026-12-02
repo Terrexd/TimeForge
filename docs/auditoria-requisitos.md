@@ -29,9 +29,9 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 | 15 · Saldo insuficiente | Implementado | Bloqueo en la vista y validación transaccional. |
 | 16 · Fin de descanso | Implementado | Cuenta atrás, aviso y cierre en el servidor, con pausa y reanudación. |
 | 17 · Justificación | Implementado | El texto guardado empieza por «Pausa de N minutos con «obra» tras «tarea»» y añade la frase del modelo. Queda resuelta la omisión de la duración. |
-| 18 · Clasificación | Implementado, sin demostrar | El motor local procesa ahora `CLASSIFY` con un esquema JSON: etiquetas y ritmo Lento, Medio o Rápido. Guarda ambos campos y la ficha los muestra al reabrirla. Falta una prueba automatizada y una demostración con el modelo. |
+| 18 · Clasificación | Implementado, sin demostrar | El motor local procesa ahora `CLASSIFY` con un esquema JSON: etiquetas y ritmo Lento, Medio o Rápido. Guarda ambos campos y la ficha los muestra al reabrirla. Una prueba de integración con el motor simulado verifica que se guardan las etiquetas y el ritmo, y el respaldo ante un ritmo inválido. Falta una demostración con el modelo real. |
 | 19 · Misiones | Implementado | Además de la generación bajo demanda, `CalendarioMisiones` genera retos cada lunes a las 00:00 (Madrid) para las cuentas activas con catálogo. |
-| 20 · Logros | Implementado, sin prueba nueva | Se añadió `SAGA_COMPLETA` con nombre, entrega y total de la saga. `ON_TIME` ordena por fecha de finalización. Ninguna prueba cubre todavía estos dos cambios. |
+| 20 · Logros | Implementado | `SAGA_COMPLETA` exige todas las entregas de una saga, que se identifica por su nombre, entrega y total. `ON_TIME` ordena por fecha de finalización. Ambos tienen prueba de integración. |
 | 21 · Amigos | **Roto para solicitudes nuevas** | Búsqueda, perfil público desplegable con biografía e insignias. El alta de una solicitud falla por la clave foránea descrita arriba. |
 | 22 · Cooperativo | **Bloqueado** | La lógica de intersección y doble cobro sigue intacta, pero exige una amistad aceptada que no se puede crear. |
 | 23 · Administración | Implementado | Suspender, reactivar y dar de baja con anonimización. |
@@ -57,7 +57,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 
 ## Casos de uso y excepciones · 6.7 a 6.9
 
-- **CU-04, E-02.** Resuelto. La cola local guarda el ID y el instante de finalización. El servidor acepta `fin`, no admite fechas futuras ni anteriores al último inicio y liquida con ese instante. La confirmación manual usa la misma cola. Falta una prueba automatizada del parámetro `fin`.
+- **CU-04, E-02.** Resuelto. La cola local guarda el ID y el instante de finalización. El servidor acepta `fin`, no admite fechas futuras ni anteriores al último inicio y liquida con ese instante. La confirmación manual usa la misma cola. Una prueba cubre el fin guardado, el fin futuro y el fin anterior al inicio.
 - **CU-07.** Resuelto. La tarjeta muestra portada y progreso, y «Terminar ahora» vuelve a Mis tareas.
 - **6.9, validación.** Los formularios de registro, tarea, obra y progreso desactivan el botón mientras son inválidos y marcan en rojo los campos inválidos. La reimportación avisa si la obra ya estaba.
 - **6.9, recursos y permisos.** Un 403, o un 404 sobre tarea, obra o descanso, cierra el modal y vuelve a Inicio.
@@ -74,6 +74,6 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 
 1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.
 2. ~~Lecturas en la ruleta individual~~ Resuelto: se incluyen en siete sectores y una prueba de integración lo comprueba.
-3. Añadir pruebas para `fin`, `SAGA_COMPLETA`, el orden de `ON_TIME` y la interpretación de `CLASSIFY`.
+3. ~~Pruebas de `fin`, `SAGA_COMPLETA`, `ON_TIME` y `CLASSIFY`~~ Resuelto: cuatro pruebas de integración y 49 pruebas aprobadas.
 4. Corregir en el documento las incoherencias de CU-04, CU-07, 6.9 y RAWG.
 5. Validar MySQL, los proveedores reales, Linux y macOS, y la latencia.
