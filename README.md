@@ -26,7 +26,7 @@ TimeForge convierte el tiempo dedicado a tus tareas en monedas que puedes gastar
 
 - **Monedas.** Una tarea da 2 monedas por minuto estimado si se han cronometrado al menos cinco minutos. Terminarla a tiempo o antes da el 100 %. Cada 5 % de retraso resta dos puntos porcentuales, con un mínimo del 20 %. Las tareas dan como máximo 1.500 monedas al día.
 - **Descansos.** Cuestan 80 monedas (15 min), 150 (30 min) o 280 (60 min). No se puede iniciar un descanso con una tarea en marcha, ni una tarea durante un descanso.
-- **Ruleta.** Tiene seis sectores: Anime, Videojuego, Series, Películas, Manga y Cómic. Los libros no entran en la ruleta. Solo participan las obras que caben en la duración del descanso. Pesan más las que llevan tiempo sin tocarse y las que están casi terminadas.
+- **Ruleta.** Tiene seis sectores: Anime, Videojuego, Series, Películas, Manga y Cómic. Los libros no entran en la ruleta. Un videojuego solo sale en la pausa de 60 minutos, salvo que marques **Partida rápida** en su editor de progreso: entonces también puede salir en las de 15 y 30 minutos y juegas ese tiempo. Solo participan las obras que caben en la duración del descanso. Pesan más las que llevan tiempo sin tocarse y las que están casi terminadas.
 
 ## Ejecutar el proyecto
 

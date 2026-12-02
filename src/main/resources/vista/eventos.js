@@ -369,6 +369,7 @@ document.addEventListener("submit", async (event) => {
           data[k] = Number(data[k]);
         for (const campo of ["parteSaga", "totalSaga"])
           data[campo] = data[campo] ? Number(data[campo]) : null;
+        if (form.elements.partidaRapida) data.partidaRapida = form.elements.partidaRapida.checked;
         await api("/catalog/" + form.dataset.id, "PUT", data);
         toast("Progreso guardado.");
         break;

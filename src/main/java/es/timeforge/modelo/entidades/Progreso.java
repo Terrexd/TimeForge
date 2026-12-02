@@ -29,14 +29,20 @@ public class Progreso extends EntidadBase {
     public Integer parteSaga;
     public Integer totalSaga;
     public String platform = "";
+    /** El usuario marca un videojuego para jugarlo en pausas de 15 o 30 minutos (RN-09). */
+    @Column(name = "partida_rapida", columnDefinition = "boolean default false")
+    public boolean partidaRapida;
     public Instant lastInteraction;
 
     /** Los libros no participan en la ruleta: sus sectores son Anime, Videojuego, Series, Películas, Manga y Cómic. */
     public boolean admitePausa(int minutos) {
-        return work.type != TipoMedio.BOOK
-                && (state == EstadoProgreso.PENDING || state == EstadoProgreso.IN_PROGRESS)
-                && work.minutesPerUnit > 0 && work.minutesPerUnit <= minutos
-                && (work.type != TipoMedio.GAME || minutos == 60 || work.quickSession);
+        if (work.type == TipoMedio.BOOK || work.minutesPerUnit <= 0
+                || (state != EstadoProgreso.PENDING && state != EstadoProgreso.IN_PROGRESS))
+            return false;
+        if (work.type != TipoMedio.GAME)
+            return work.minutesPerUnit <= minutos;
+        // Un juego narrativo necesita la pausa de 60 minutos; uno de partida rápida se juega el tiempo de la pausa.
+        return minutos == 60 ? work.minutesPerUnit <= 60 : work.quickSession || partidaRapida;
     }
 
     public int[] getPausasCompatibles() {

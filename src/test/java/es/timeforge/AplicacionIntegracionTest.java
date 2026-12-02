@@ -556,6 +556,23 @@ class AplicacionIntegracionTest {
     }
 
     @Test
+    void partidaRapidaPermiteJugarEnPausasCortas() {
+        var a = account();
+        fund(a.id);
+        var juego = catalog.agregarObra(a.id, new DatosObra("Juego pendiente" + a.id, TipoMedio.GAME,
+                "", "Acción", 0, 60, false));
+        assertArrayEquals(new int[] { 60 }, juego.getPausasCompatibles());
+        assertThrows(ErrorNegocio.class, () -> rests.spin(a.id, 15, null));
+        juego = catalog.actualizarProgreso(a.id, juego.id, new DatosProgreso(EstadoProgreso.PENDING, 0, 0, 0, "",
+                null, null, null, true));
+        assertArrayEquals(new int[] { 15, 30, 60 }, juego.getPausasCompatibles());
+        // Otra actualización sin el campo conserva la marca.
+        juego = catalog.actualizarProgreso(a.id, juego.id, new DatosProgreso(EstadoProgreso.IN_PROGRESS, 1, 0, 0, ""));
+        assertTrue(juego.partidaRapida);
+        assertEquals(juego.work.id, rests.spin(a.id, 15, null).work.id);
+    }
+
+    @Test
     void losLibrosNoEntranEnLaRuleta() {
         var a = account();
         fund(a.id);

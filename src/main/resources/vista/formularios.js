@@ -68,6 +68,7 @@ function formularioProgreso(id) {
       <div class="obra-pasos"><div class="obra-cifra"><input id="cantidad-progreso" type="number" name="currentUnits" min="0" max="${juego ? 100000 : w.totalUnits}" step="${juego ? "0.1" : "1"}" value="${p.currentUnits}" required><span>${juego ? "h" : "de " + w.totalUnits}</span></div>
       <div class="obra-botones"><button type="button" data-paso="-1" aria-label="Restar 1 ${unidad}">−</button><button type="button" data-paso="1">${w.type === "MOVIE" && w.totalUnits === 1 ? "Marcar como vista" : `+1 ${unidad}`}</button></div></div>
       ${objetivo ? `<progress max="100" aria-label="Progreso de la obra"></progress><output aria-live="polite"></output>` : ""}
+      ${juego ? `<label class="check"><input type="checkbox" name="partidaRapida" ${p.partidaRapida || w.quickSession ? "checked" : ""} ${w.quickSession ? "disabled" : ""}>Partida rápida: la ruleta puede elegirlo en pausas de 15 y 30 minutos</label>` : ""}
     </section>
     <details class="obra-detalles"><summary>Detalles de seguimiento</summary><div class="form-grid">
       ${episodios ? field("Temporada actual", "season", p.season || "", numeroOpcional) : oculto("season", p.season)}

@@ -31,9 +31,14 @@ public final class DatosEntrada {
             @DecimalMin("0") @DecimalMax("100000") double currentUnits, @Min(0) @Max(10000) int volume,
             @Min(0) @Max(10000) int season, @Size(max = 150) String platform,
             @Size(max = 100) String saga, @Min(1) @Max(10000) Integer parteSaga,
-            @Min(2) @Max(10000) Integer totalSaga) {
+            @Min(2) @Max(10000) Integer totalSaga, Boolean partidaRapida) {
+        public DatosProgreso(EstadoProgreso state, double currentUnits, int volume, int season, String platform,
+                String saga, Integer parteSaga, Integer totalSaga) {
+            this(state, currentUnits, volume, season, platform, saga, parteSaga, totalSaga, null);
+        }
+
         public DatosProgreso(EstadoProgreso state, double currentUnits, int volume, int season, String platform) {
-            this(state, currentUnits, volume, season, platform, null, null, null);
+            this(state, currentUnits, volume, season, platform, null, null, null, null);
         }
     }
 

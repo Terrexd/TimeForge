@@ -113,6 +113,9 @@ public class ServicioCatalogo {
         progreso.volume = datos.volume();
         progreso.season = datos.season();
         progreso.platform = datos.platform() == null ? "" : datos.platform();
+        // Solo los videojuegos admiten partida rápida; si no llega el campo, se conserva el valor guardado.
+        if (juego && datos.partidaRapida() != null)
+            progreso.partidaRapida = datos.partidaRapida();
         return registrarProgreso(usuario, progreso);
     }
 
