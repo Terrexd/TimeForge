@@ -25,7 +25,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 | 11 · Búsqueda externa | Proveedor cambiado | Jikan y AniList para anime y manga. IGDB y Steam sustituyen a RAWG. Cinemeta para cine y series. Proveedores reales sin verificar en esta revisión. |
 | 12 · Saldo | Implementado | Cabecera y billetera con historial. |
 | 13 · Canje | Implementado | 15/80, 30/150 y 60/280 fijos en el servidor. |
-| 14 · Ruleta | **Diferencia de alcance** | La ponderación por inactividad y proximidad al final está implementada. La ruleta individual solo admite anime, videojuegos, series y películas (`Progreso.admitePausaIndividual`). Manga, cómics y libros no salen nunca, aunque 6.1 y 6.2.3 incluyen leer durante el descanso. |
+| 14 · Ruleta | Implementado | Pondera la inactividad y la proximidad al final. Desde el 2 de diciembre, la ruleta individual incluye manga, cómic y libro en siete sectores. Aplica la misma compatibilidad por duración que la tirada cooperativa. |
 | 15 · Saldo insuficiente | Implementado | Bloqueo en la vista y validación transaccional. |
 | 16 · Fin de descanso | Implementado | Cuenta atrás, aviso y cierre en el servidor, con pausa y reanudación. |
 | 17 · Justificación | Implementado | El texto guardado empieza por «Pausa de N minutos con «obra» tras «tarea»» y añade la frase del modelo. Queda resuelta la omisión de la duración. |
@@ -73,7 +73,7 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 ## Decisiones pendientes
 
 1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.
-2. Decidir si la ruleta individual incluye lecturas (manga, cómic y libro) o si se documenta la exclusión.
+2. ~~Lecturas en la ruleta individual~~ Resuelto: se incluyen en siete sectores y una prueba de integración lo comprueba.
 3. Añadir pruebas para `fin`, `SAGA_COMPLETA`, el orden de `ON_TIME` y la interpretación de `CLASSIFY`.
 4. Corregir en el documento las incoherencias de CU-04, CU-07, 6.9 y RAWG.
 5. Validar MySQL, los proveedores reales, Linux y macOS, y la latencia.

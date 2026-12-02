@@ -100,7 +100,7 @@ La biblioteca expone las pausas compatibles de cada progreso usando la misma reg
 
 ## Flecha fija y resultado de la ruleta
 
-La ruleta individual muestra cuatro sectores fijos: Anime, Videojuego, Series y Películas. La flecha pertenece al marco. El disco termina en el tipo de la obra recomendada, cuyo título aparece en la tarjeta de resultado. La selección y los recuentos individuales se limitan a estos formatos. Los ángulos se definen en la hoja CSS para respetar la política de estilos del navegador. Edge comprobó que las cuatro etiquetas ocupan posiciones distintas y que cada categoría ganadora termina arriba. Maven superó 43 pruebas y se arrancó el JAR actualizado.
+La ruleta individual tiene siete sectores fijos: Anime, Videojuego, Series, Películas, Manga, Cómic y Libro. El 2 de diciembre de 2026, Javier decidió incluir las lecturas para cumplir RF-14. La flecha pertenece al marco. El disco termina en el sector del tipo recomendado, y el título de la obra aparece en la tarjeta de resultado. La tirada individual y la cooperativa aplican la misma compatibilidad (`Progreso.admitePausa`). El CSS fija los giros según `data-sector`, porque 360/7 no es entero, y la animación usa `data-angulo`. Una prueba de integración comprueba que un manga de 10 minutos por capítulo sale en una pausa de 15 minutos.
 
 ## Recarga desde Administración
 
@@ -154,4 +154,6 @@ Maven ejecutó 44 pruebas: 42 aprobadas y 2 con error en las cooperativas. Servi
 
 Javier decidió corregir el alta de amistades, incluir las lecturas en la ruleta individual, añadir pruebas para fin, SAGA_COMPLETA, ON_TIME y CLASSIFY, corregir las incoherencias de requisitos.txt y probar en el navegador. Cada tarea lleva su commit.
 
-**Alta de amistades.** Se corrigió: ahora request asigna emisor, receptor, fecha y estado antes de guardar. Pasan las 44 pruebas. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
+**Alta de amistades.** Se corrigió: ahora request asigna emisor, receptor, fecha y estado antes de guardar. Pasan las 44 pruebas.
+
+**Lecturas en la ruleta.** Se incluyeron manga, cómic y libro (siete sectores). Pasan 45 pruebas. Falta comprobar la rueda en el navegador. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.

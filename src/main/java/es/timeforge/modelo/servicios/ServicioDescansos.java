@@ -49,7 +49,7 @@ public class ServicioDescansos {
         if (friend != null)
             available(friend, cost);
         List<Progreso> options = repositorio.catalogoPersonal(user).stream()
-                .filter(p -> friend == null ? p.admitePausaIndividual(minutes) : ReglasRuleta.eligible(p, minutes)).toList();
+                .filter(p -> ReglasRuleta.eligible(p, minutes)).toList();
         if (friend != null) {
             Set<Long> common = new HashSet<>();
             repositorio.catalogoPersonal(friend).stream().filter(p -> ReglasRuleta.eligible(p, minutes))

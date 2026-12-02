@@ -164,14 +164,17 @@ function pantallaCatalogo() {
       "",
     )}</select><button data-action="search-external">⌕ Buscar online</button><button class="lime" data-action="new-work">＋ Añadir obra</button></div><div class="section-title"><div><span class="eyebrow">Mi colección</span><h2>Continúa donde lo dejaste</h2></div><small>${list.length} obras</small></div><div class="catalog-grid" id="catalog-grid">${list.map(tarjetaObra).join("")}</div>${!list.length ? `<div class="card">${empty("Tu biblioteca está por escribir", "Añade videojuegos, lecturas o series. Puedes registrarlos manualmente o buscarlos online.", `<button class="primary" data-action="new-work">Añadir mi primera obra</button>`)}</div>` : ""}<p class="footer-note">Catálogos externos: <a href="https://www.igdb.com" target="_blank" rel="noreferrer">IGDB</a>, <a href="https://store.steampowered.com" target="_blank" rel="noreferrer">Steam</a>, Cinemeta, AniList y <a href="https://jikan.moe" target="_blank" rel="noreferrer">Jikan / MyAnimeList</a>. Las fichas importadas y sus portadas se guardan localmente.</p>`;
 }
+// Un sector por formato. El orden debe coincidir con los giros de .wheel-label y .wheel[data-sector] en estilos.css.
 const categoriasRuleta = [
   ["ANIME", "Anime"], ["GAME", "Videojuego"], ["SERIES", "Series"], ["MOVIE", "Películas"],
+  ["MANGA", "Manga"], ["COMIC", "Cómic"], ["BOOK", "Libro"],
 ];
 
 function discoRuleta(obra) {
-  const indice = categoriasRuleta.findIndex(([tipo]) => tipo === obra?.type);
-  const angulo = indice < 0 ? 0 : (360 - indice * 90) % 360;
-  return `<div class="wheel" id="wheel" data-angulo="${angulo}">
+  const indice = Math.max(0, categoriasRuleta.findIndex(([tipo]) => tipo === obra?.type));
+  // Ángulo que deja el sector ganador bajo la flecha; lo usa la animación del giro.
+  const angulo = ((360 - indice * 360 / categoriasRuleta.length) % 360).toFixed(2);
+  return `<div class="wheel" id="wheel" data-sector="${indice}" data-angulo="${angulo}">
     ${categoriasRuleta.map(([, nombre]) => `<div class="wheel-label"><span>${nombre}</span></div>`).join("")}
     <div class="wheel-core">${icon("oracle")}</div></div>`;
 }

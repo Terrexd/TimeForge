@@ -420,6 +420,17 @@ class AplicacionIntegracionTest {
     }
 
     @Test
+    void individualRouletteCanAssignReading() {
+        var a = account();
+        fund(a.id);
+        var manga = catalog.agregarObra(a.id, new DatosObra("Lectura breve" + a.id, TipoMedio.MANGA,
+                "Una historia corta", "Aventura", 30, 10, false));
+        assertArrayEquals(new int[] { 15, 30, 60 }, manga.getPausasCompatibles());
+        var r = rests.spin(a.id, 15, null);
+        assertEquals(manga.work.id, r.work.id);
+    }
+
+    @Test
     void activeTaskAndRestAreExclusive() {
         var a = account();
         fund(a.id);
