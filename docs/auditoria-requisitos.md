@@ -72,10 +72,28 @@ Se revisó íntegramente la versión 1.0 de [Análisis y diseño](requisitos.txt
 - **6.13.** Las pantallas equivalentes al prototipo de Figma existen. No se ha verificado la fidelidad visual pantalla por pantalla.
 - **6.14.** Java, Maven, Spring Boot, HTML/CSS/JS, Git y JUnit están presentes. Se usa H2 por defecto. El perfil MySQL no se ha probado en un servidor real.
 
+## Recorrido en navegador · 2 de diciembre de 2026
+
+Se probó en Edge headless, controlado por CDP, con un JAR nuevo, H2 en memoria y el motor IA local activo. Se usaron dos cuentas, una de ellas la administrativa.
+
+| Comprobación | Resultado |
+|---|---|
+| Registro y acceso | El botón está desactivado con el formulario vacío y se activa al completarlo. |
+| RF-05 / RF-06 | Una tarea de 120 minutos estimados, cronometrada 5 min 5 s, da 240 monedas. |
+| RF-14 / RNF-02 | La pausa de 15 minutos con un manga termina en el sector «Manga» bajo la flecha. Del clic al resultado pasan 953 ms. |
+| RF-17 / RF-24 | Respuesta IA_LOCAL con la duración y la obra. ORACLE queda con estado OK, 1.018 ms y 92/47 tokens. |
+| CU-07 FA-01 | «Terminar ahora» vuelve a Mis tareas. |
+| RF-18 | La clasificación local guarda etiquetas y ritmo, y la ficha los muestra al reabrirla. CLASSIFY queda con estado OK en 739 ms. **La calidad es baja con Qwen 0,5B**: para una sinopsis de misterio devolvió «Poco, Sinopsis». |
+| RF-21 / RF-22 / RN-06 | Solicitud, aceptación, perfil desplegable y tirada conjunta sobre la obra común. Se cobran 80 monedas a cada cuenta. |
+| Consola del navegador | Sin errores. |
+
+El primer intento encontró el error 500 de la lista de amigos, corregido en `98f17e8`. Si TimeForge se lanza desde Git Bash, el proceso llama-server termina y el Oráculo responde con el respaldo. Desde PowerShell o `iniciar.bat` funciona.
+
 ## Decisiones pendientes
 
 1. ~~Corregir el alta de amistades~~ Resuelto el 2 de diciembre: se asignan emisor y receptor antes de guardar y pasan las 44 pruebas.
 2. ~~Lecturas en la ruleta individual~~ Resuelto: se incluyen en siete sectores y una prueba de integración lo comprueba.
 3. ~~Pruebas de `fin`, `SAGA_COMPLETA`, `ON_TIME` y `CLASSIFY`~~ Resuelto: cuatro pruebas de integración y 49 pruebas aprobadas.
 4. ~~Incoherencias de CU-04, CU-07, 6.9 y RAWG~~ Resuelto en `requisitos.txt`. Falta trasladarlo al documento original.
-5. Validar MySQL, los proveedores reales, Linux y macOS, y la latencia.
+5. Mejorar la calidad de RF-18 con un modelo mayor o un prompt con ejemplos.
+6. Validar MySQL, los proveedores reales, Linux y macOS, y la latencia.
