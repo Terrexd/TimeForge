@@ -146,6 +146,8 @@ El usuario puede probar RF-17 haciendo una tirada compatible y observando la fue
 
 Se eliminaron de H2 las tareas 33 y 65 identificadas en la captura. Se conservaron las dos recomendaciones que apuntaban a la tarea 65, vaciando su referencia opcional en la misma transacción. Se comprobaron cinco tareas restantes, cero filas con los dos identificadores y el reinicio de TimeForge.
 
-## Auditoría integral del documento de requisitos
+## Auditoría integral del documento de requisitos · 2 de diciembre de 2026
 
-Se revisaron las secciones 6.1 a 6.16.5, los 24 RF, siete RNF, nueve RN y doce casos de uso. La matriz y las diferencias se encuentran en docs/auditoria-requisitos.md. Pasaron 44 pruebas y se abrieron ocho pantallas autenticadas en Edge. Destacan la finalización sin conexión que solo guarda el ID, la saga sin modelar, el orden de las rachas, la clasificación IA pendiente en local, los detalles de la tarjeta de descanso y la diferencia entre duración de la animación y objetivo de respuesta. Se preservó la implementación para decidir los cambios con el usuario.
+Javier pidió leer de nuevo los requisitos y los documentos y comprobar la aplicación. Se revisaron 6.1 a 6.16.5 frente al commit 1406e4a. Ese commit había corregido la finalización sin conexión, las sagas, el orden de ON_TIME, la generación semanal de misiones, la clasificación local, las FK de Amistad, la portada y el progreso en el descanso, y la validación y redirección de 6.9. La matriz actualizada está en docs/auditoria-requisitos.md.
+
+Maven ejecutó 44 pruebas: 42 aprobadas y 2 con error en las cooperativas. ServicioSocial.request guarda la amistad antes de asignar sender y receiver, y la nueva FK rechaza receiver_id = 0. Esto rompe RF-21 y RF-22 para amistades nuevas. Quedan pendientes las siguientes decisiones del usuario: corregir ese fallo, incluir o no las lecturas en la ruleta individual (RF-14), añadir pruebas para fin, SAGA_COMPLETA, ON_TIME y CLASSIFY, y corregir las incoherencias del documento. Siguen sin verificar MySQL, los proveedores reales, Linux y macOS. No se modificó código.
